@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ case.id }} · Mirage Forensics{% endblock %}
+{% block content %}
+<h1>{{ case.id }} — {{ case.title }} <span class="badge {{ case.status }}">{{ case.status }}</span></h1>
+<p class="muted">Lead: {{ case.lead_investigator }} · Created: {{ case.created_at }} · Updated: {{ case.updated_at }}</p>
+<div class="card">{{ case.description or 'No description provided.' }}</div>
+
+<div class="actions" style="margin-bottom:1rem">
+  <a class="btn secondary" href="/cases/{{ case.id }}/custody">Chain of Custody</a>
+  <a class="btn secondary" href="/cases/{{ case.id }}/timeline">Timeline</a>
+  <a class="btn secondary" href="/cases/{{ case.id }}/report">Case Report</a>
+  <a class="btn secondary" href="/reports/{{ case.id }}.md">Download MD</a>
+  <a class="btn secondary" href="/reports/{{ case.id }}.html">Download HTML</a>
+  <a class="btn secondary" href="/reports/{{ case.id }}.json">Download JSON</a>
+  <a class="btn secondary" href="/evidence?case_id={{ case.id }}">Evidence Inventory</a>
+  {% if can_write %}<a class="btn" href="/evidence/new">+ Acquire evidence</a>{% endif %}
+</div>
+
+<div class="grid2">
+<div class="card">
+  <h2>Evidence Inventory</h2>
+  <table><thead><tr><th>ID</th><th>Kind</th><th>Filename</th><th>Latest Check</th></tr></thead><tbody>
+  {% for e in evidence %}
+  <tr><td><a href="/evidence/{{ e.id }}"><code>{{ e.id }}</code></a></td>
+      <td><span class="badge {{ e.kind }}">{{ e.kind }}</span></td>
+      <td>{{ e.filename }}</td>
+      <td><span class="badge {{ e.last_integrity.result if e.last_integrity else 'UNVERIFIED' }}">{{ e.last_integrity.result if e.last_integrity else 'UNVERIFIED' }}</span></td></tr>
+  {% else %}<tr><td colspan="4" class="muted">No evidence yet.</td></tr>{% endfor %}
+  </tbody></table>
+</div>
+<div class="card">
+  <h2>Recent Timeline</h2>
+  <table><thead><tr><th>UTC</th><th>Category</th><th>Summary</th></tr></thead><tbody>
+  {% for ev in timeline %}
+  <tr><td>{{ ev.timestamp }}</td><td>{{ ev.category }}</td><td>{{ ev.summary }}</td></tr>
+  {% else %}<tr><td colspan="3" class="muted">No events.</td></tr>{% endfor %}
+  </tbody></table>
+  <p><a href="/cases/{{ case.id }}/timeline">Full timeline →</a></p>
+</div>
+</div>
+
+<div class="grid2">
+{% if can_write %}
+<div class="card">
+  <h2>Change Case Status</h2>
+  <form method="post" action="/cases/{{ case.id }}/status">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>New status</label>
+    <select name="status"><option>ACTIVE</option><option>CLOSED</option><option>OPEN</option></select>
+    <label>Reason</label><input name="reason" type="text">
+    <div style="margin-top:.7rem"><button class="btn" type="submit">Apply transition</button></div>
+  </form>
+</div>
+<div class="card">
+  <h2>Add Investigator Note</h2>
+  <form method="post" action="/cases/{{ case.id }}/notes">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Note</label><textarea name="body" required></textarea>
+    <div style="margin-top:.7rem"><button class="btn" type="submit">Save note</button></div>
+  </form>
+</div>
+{% endif %}
+</div>
+
+<div class="card">
+  <h2>Investigator Notes ({{ notes|length }})</h2>
+  {% for n in notes %}
+  <p><strong>#{{ n.id }} — {{ n.author }} ({{ n.author_role }})</strong> <span class="muted">{{ n.created_at }}</span><br>{{ n.body }}</p>
+  {% else %}<p class="muted">No notes recorded.</p>{% endfor %}
+</div>
+{% endblock %}

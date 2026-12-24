@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Report · {{ case.id }}{% endblock %}
+{% block content %}
+<h1>Case Report Summary — {{ case.id }}</h1>
+<p class="muted"><a href="/cases/{{ case.id }}">← Back to case</a> · Generated from live SQLite data at {{ report.generated_at }}</p>
+<div class="actions" style="margin-bottom:1rem">
+  <a class="btn" href="/reports/{{ case.id }}.md">Download Markdown</a>
+  <a class="btn secondary" href="/reports/{{ case.id }}.html">Download HTML</a>
+  <a class="btn secondary" href="/reports/{{ case.id }}.json">Download JSON</a>
+</div>
+<div class="grid2">
+<div class="card">
+  <h2>Executive Summary</h2>
+  <ul>
+    <li>Status: <span class="badge {{ report.case.status }}">{{ report.case.status }}</span></li>
+    <li>Lead investigator: {{ report.case.lead_investigator }}</li>
+    <li>ORIGINAL evidence: {{ report.summary.original_count }} | WORKING: {{ report.summary.working_count }}</li>
+    <li>Integrity checks: {{ report.summary.integrity_checks }} | TAMPERED: {{ report.summary.tampered_count }}</li>
+    <li>Custody events: {{ report.summary.custody_events }} | Notes: {{ report.summary.notes }}</li>
+  </ul>
+</div>
+<div class="card">
+  <h2>Conclusions</h2>
+  <ul>{% for c in report.conclusions %}<li>{{ c }}</li>{% endfor %}</ul>
+</div>
+</div>
+<div class="card">
+  <h2>Evidence &amp; Current Hash Status</h2>
+  <table><thead><tr><th>ID</th><th>Kind</th><th>Filename</th><th>SHA-256</th><th>Integrity</th></tr></thead><tbody>
+  {% for e in report.evidence %}<tr><td><code>{{ e.id }}</code></td><td>{{ e.kind }}</td><td>{{ e.filename }}</td><td><code>{{ e.sha256 }}</code></td><td><span class="badge {{ e.integrity_status }}">{{ e.integrity_status }}</span></td></tr>{% endfor %}
+  </tbody></table>
+</div>
+{% endblock %}

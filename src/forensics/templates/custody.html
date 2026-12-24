@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Custody · {{ case.id }}{% endblock %}
+{% block content %}
+<h1>Chain of Custody — {{ case.id }}</h1>
+<p class="muted"><a href="/cases/{{ case.id }}">← Back to case</a> · Append-only transfer log; no update or delete operations exist.</p>
+<div class="card">
+<table><thead><tr><th>#</th><th>Time (UTC)</th><th>Evidence</th><th>From</th><th>To</th><th>Reason</th><th>Recorded By</th></tr></thead><tbody>
+{% for k in events %}
+<tr><td>{{ k.id }}</td><td>{{ k.event_time }}</td><td>{{ k.evidence_id or 'CASE' }}</td><td>{{ k.from_custodian }}</td><td>{{ k.to_custodian }}</td><td>{{ k.reason }}</td><td>{{ k.actor }} ({{ k.actor_role }})</td></tr>
+{% else %}<tr><td colspan="7" class="muted">No custody events yet.</td></tr>{% endfor %}
+</tbody></table>
+</div>
+{% if can_write %}
+<div class="card" style="max-width:680px">
+  <h2>Append Custody Transfer</h2>
+  <form method="post" action="/cases/{{ case.id }}/custody">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Evidence (optional; blank = whole case)</label>
+    <select name="evidence_id"><option value="">— Case-level —</option>
+      {% for e in evidence %}<option value="{{ e.id }}">{{ e.id }} · {{ e.filename }} ({{ e.kind }})</option>{% endfor %}
+    </select>
+    <label>From Custodian</label><input name="from_custodian" type="text" required>
+    <label>To Custodian</label><input name="to_custodian" type="text" required>
+    <label>Reason</label><textarea name="reason" required></textarea>
+    <div style="margin-top:.7rem"><button class="btn" type="submit">Record transfer</button></div>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

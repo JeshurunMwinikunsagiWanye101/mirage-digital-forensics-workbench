@@ -1,0 +1,18 @@
+SYNTHETIC TRAINING INTAKE NOTES — FABRICATED SCENARIO
+Case reference: CASE-TRAINING-001 (training-lab)
+Scenario: A simulated lab exercise reports repeated failed SSH logins from a
+documentation-range address against a fabricated training host, plus unusual
+HTTP requests against a synthetic web server.
+
+Scope (fabricated):
+  - lab-host-01.training.local (auth log)
+  - lab-web-02.training.local (access log)
+  - Asset correlation against endpoint_inventory.csv
+
+Instructions for trainees:
+  1. Acquire original artefacts read-only and record SHA-256 hashes.
+  2. Create working copies before any examination or annotation.
+  3. Log every custody transfer with from/to and reason.
+  4. Verify integrity of originals and working copies; investigate discrepancies.
+
+No real private data, real credentials, or real malware are included.

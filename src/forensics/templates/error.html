@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Error {{ error_code }} · Mirage Forensics{% endblock %}
+{% block content %}
+<div class="card" style="max-width:600px;margin:2rem auto">
+  <h1>Error {{ error_code }}</h1>
+  <p>{{ error_message }}</p>
+  <p><a class="btn secondary" href="/cases">Return to cases</a></p>
+</div>
+{% endblock %}

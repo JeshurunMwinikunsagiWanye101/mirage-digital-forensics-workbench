@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local runtime state and generated artifacts
+.env
+*.db
+*.db-shm
+*.db-wal
+data/
+reports/
+*.log
+
+# Keep intentional demonstration transcripts and sample reports
+!evidence/
+!evidence/*.txt
+!evidence/sample-case-report.*

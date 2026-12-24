@@ -1,0 +1,10 @@
+# Mirage Digital Forensics Investigation Workbench — Python 3.11 dependencies
+# Verified installed versions recorded in docs/SETUP.md
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+Jinja2>=3.1,<4
+itsdangerous>=2.2,<3
+pydantic>=2.7,<3
+python-multipart>=0.0.9,<0.1
+httpx>=0.27,<1
+pytest>=8,<10

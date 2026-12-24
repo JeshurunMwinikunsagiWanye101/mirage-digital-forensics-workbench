@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Acquire Evidence · Mirage Forensics{% endblock %}
+{% block content %}
+<h1>Acquire ORIGINAL Evidence</h1>
+<p class="muted">Upload a synthetic file (bounded size). It is stored once under <code>evidence_vault/originals/</code> with its SHA-256 hash.</p>
+{% if error_message %}<div class="flash error">{{ error_message }}</div>{% endif %}
+<div class="card" style="max-width:680px">
+<form method="post" action="/evidence/new" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Case</label>
+  <select name="case_id">{% for c in cases %}<option value="{{ c.id }}">{{ c.id }} — {{ c.title }}</option>{% endfor %}</select>
+  <label>Evidence ID (EV-XXXX)</label><input name="evidence_id" type="text" placeholder="EV-0005" required>
+  <label>Category</label>
+  <select name="category"><option>log</option><option>csv</option><option>text</option><option>config</option><option>binary</option><option>other</option></select>
+  <label>Synthetic evidence file</label><input name="evidence_file" type="file" required>
+  <label>Source description</label><input name="source_description" type="text">
+  <label>Acquisition notes</label><textarea name="acquisition_notes"></textarea>
+  <div style="margin-top:.8rem"><button class="btn" type="submit">Acquire original</button></div>
+</form>
+</div>
+{% endblock %}

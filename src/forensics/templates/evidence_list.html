@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Evidence · Mirage Forensics{% endblock %}
+{% block content %}
+<h1>Evidence Inventory</h1>
+<div class="actions" style="margin-bottom:1rem">
+  <form method="get" action="/evidence" class="inline">
+    <select name="case_id" style="width:auto;display:inline-block" onchange="this.form.submit()">
+      <option value="">All cases</option>
+      {% for c in cases %}<option value="{{ c.id }}" {{ 'selected' if c.id == selected_case else '' }}>{{ c.id }}</option>{% endfor %}
+    </select>
+    <button class="btn secondary" type="submit">Filter</button>
+  </form>
+  {% if can_write %}<a class="btn" href="/evidence/new">+ Acquire ORIGINAL evidence</a>{% endif %}
+</div>
+<div class="card">
+<table><thead><tr><th>ID</th><th>Case</th><th>Kind</th><th>Filename</th><th>Category</th><th>Size</th><th>SHA-256 (prefix)</th><th>Latest Integrity</th><th>Acquired (UTC)</th></tr></thead><tbody>
+{% for e in evidence %}
+<tr>
+  <td><a href="/evidence/{{ e.id }}"><code>{{ e.id }}</code></a></td>
+  <td><a href="/cases/{{ e.case_id }}">{{ e.case_id }}</a></td>
+  <td><span class="badge {{ e.kind }}">{{ e.kind }}</span></td>
+  <td>{{ e.filename }}</td><td>{{ e.category }}</td><td>{{ e.size_bytes }}</td>
+  <td><code>{{ e.sha256[:16] }}…</code></td>
+  <td><span class="badge {{ e.last_integrity.result if e.last_integrity else 'UNVERIFIED' }}">{{ e.last_integrity.result if e.last_integrity else 'UNVERIFIED' }}</span></td>
+  <td>{{ e.acquisition_time }}</td>
+</tr>
+{% else %}<tr><td colspan="9" class="muted">No evidence recorded.</td></tr>{% endfor %}
+</tbody></table>
+</div>
+{% endblock %}

@@ -1,0 +1,5 @@
+host_id,hostname,role,os_label,ip_doc_range,lab_owner,notes
+H-001,lab-host-01.training.local,auth-server,Linux-Training,192.0.2.10,training-team,Fabricated authentication log source
+H-002,lab-web-02.training.local,web-server,Linux-Training,198.51.100.20,training-team,Fabricated HTTP access log source
+H-003,lab-ws-03.training.local,workstation,Desktop-Training,203.0.113.30,lab-operator,Analyst examination workstation
+H-004,lab-vault-04.training.local,storage,Linux-Training,203.0.113.40,evidence-custodian,Simulated evidence vault node

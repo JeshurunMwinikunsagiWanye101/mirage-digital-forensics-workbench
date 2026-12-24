@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Timeline · {{ case.id }}{% endblock %}
+{% block content %}
+<h1>Investigation Timeline — {{ case.id }}</h1>
+<p class="muted"><a href="/cases/{{ case.id }}">← Back to case</a> · Chronological merge of case, evidence, integrity, custody, notes and audit events.</p>
+<div class="card">
+<table><thead><tr><th>Timestamp (UTC)</th><th>Category</th><th>Actor</th><th>Summary</th><th>Detail</th></tr></thead><tbody>
+{% for ev in timeline %}
+<tr><td>{{ ev.timestamp }}</td><td>{{ ev.category }}</td><td>{{ ev.actor }}</td><td>{{ ev.summary }}</td><td>{{ ev.detail }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No timeline events.</td></tr>{% endfor %}
+</tbody></table>
+</div>
+<h2>Evidence Access History</h2>
+<div class="card">
+<table><thead><tr><th>Accessed (UTC)</th><th>Evidence</th><th>Type</th><th>Actor</th><th>Detail</th></tr></thead><tbody>
+{% for a in access %}<tr><td>{{ a.accessed_at }}</td><td>{{ a.evidence_id }}</td><td>{{ a.access_type }}</td><td>{{ a.actor }}</td><td>{{ a.detail }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No access events.</td></tr>{% endfor %}
+</tbody></table>
+</div>
+{% endblock %}

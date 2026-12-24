@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}New Case · Mirage Forensics{% endblock %}
+{% block content %}
+<h1>Create Case</h1>
+{% if error_message %}<div class="flash error">{{ error_message }}</div>{% endif %}
+<div class="card" style="max-width:680px">
+<form method="post" action="/cases/new">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Case ID (format CASE-XXXX)</label>
+  <input name="case_id" type="text" placeholder="CASE-TRAINING-002" required>
+  <label>Title</label>
+  <input name="title" type="text" required>
+  <label>Lead Investigator</label>
+  <input name="lead_investigator" type="text" required>
+  <label>Description</label>
+  <textarea name="description"></textarea>
+  <p class="muted">New cases always start in OPEN status. Allowed transitions: OPEN → ACTIVE → CLOSED (OPEN → CLOSED permitted).</p>
+  <button class="btn" type="submit">Create case</button>
+</form>
+</div>
+{% endblock %}

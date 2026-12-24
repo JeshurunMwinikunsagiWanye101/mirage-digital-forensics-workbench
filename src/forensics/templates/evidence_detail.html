@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ item.id }} · Mirage Forensics{% endblock %}
+{% block content %}
+<h1>Evidence {{ item.id }} <span class="badge {{ item.kind }}">{{ item.kind }}</span>
+  <span class="badge {{ item.last_integrity.result if item.last_integrity else 'UNVERIFIED' }}">{{ item.last_integrity.result if item.last_integrity else 'UNVERIFIED' }}</span></h1>
+<p class="muted"><a href="/cases/{{ item.case_id }}">← Back to case {{ item.case_id }}</a> · <a href="/evidence">All evidence</a></p>
+<div class="card">
+  <table><tbody>
+    <tr><th>Filename</th><td>{{ item.filename }}</td><th>Category</th><td>{{ item.category }}</td></tr>
+    <tr><th>Size (bytes)</th><td>{{ item.size_bytes }}</td><th>Acquisition time (UTC)</th><td>{{ item.acquisition_time }}</td></tr>
+    <tr><th>Recorded SHA-256</th><td colspan="3"><code>{{ item.sha256 }}</code></td></tr>
+    <tr><th>Vault path (relative)</th><td colspan="3"><code>{{ item.vault_relpath }}</code></td></tr>
+    <tr><th>Source description</th><td colspan="3">{{ item.source_description }}</td></tr>
+    <tr><th>Acquisition notes</th><td colspan="3">{{ item.acquisition_notes }}</td></tr>
+    <tr><th>Parent evidence</th><td>{{ item.parent_evidence_id or '— (ORIGINAL)' }}</td><th>Acquired by</th><td>{{ item.created_by }} at {{ item.created_at }}</td></tr>
+  </tbody></table>
+  <div class="actions" style="margin-top:1rem">
+    {% if can_write %}
+    <form class="inline" method="post" action="/evidence/{{ item.id }}/verify">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="btn" type="submit">Verify SHA-256</button>
+    </form>
+    {% if item.kind == 'ORIGINAL' %}
+    <form class="inline" method="post" action="/evidence/{{ item.id }}/working-copy">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="btn secondary" type="submit">Create WORKING copy</button>
+    </form>
+    {% endif %}
+    {% endif %}
+    <form class="inline" method="post" action="/evidence/{{ item.id }}/download">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="btn secondary" type="submit">Download (logged)</button>
+    </form>
+  </div>
+</div>
+<div class="card">
+  <h2>Integrity Verification History</h2>
+  <table><thead><tr><th>Checked (UTC)</th><th>Result</th><th>Expected</th><th>Observed</th><th>Actor</th><th>Notes</th></tr></thead><tbody>
+  {% for c in checks %}<tr><td>{{ c.checked_at }}</td><td><span class="badge {{ c.result }}">{{ c.result }}</span></td><td><code>{{ c.expected_sha256[:16] }}…</code></td><td><code>{{ c.observed_sha256[:16] if c.observed_sha256 else 'MISSING' }}…</code></td><td>{{ c.actor }}</td><td>{{ c.notes }}</td></tr>
+  {% else %}<tr><td colspan="6" class="muted">No integrity checks yet.</td></tr>{% endfor %}
+  </tbody></table>
+</div>
+<div class="card">
+  <h2>Recent Access History</h2>
+  <table><thead><tr><th>Accessed (UTC)</th><th>Type</th><th>Actor</th><th>Detail</th></tr></thead><tbody>
+  {% for a in access %}<tr><td>{{ a.accessed_at }}</td><td>{{ a.access_type }}</td><td>{{ a.actor }} ({{ a.actor_role }})</td><td>{{ a.detail }}</td></tr>
+  {% else %}<tr><td colspan="4" class="muted">No access events.</td></tr>{% endfor %}
+  </tbody></table>
+</div>
+{% endblock %}
