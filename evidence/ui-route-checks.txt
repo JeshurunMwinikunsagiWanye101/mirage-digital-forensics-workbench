@@ -1,0 +1,28 @@
+Mirage Digital Forensics Workbench - UI route verification via FastAPI TestClient
+UTC: 2026-12-24T03:13:04.259474Z
+Checks: 24 | Passed: 24
+
+PASS | unauthenticated GET /cases redirects | expected=303 actual=303
+PASS | GET /login | expected=200 actual=200
+PASS | GET /api/health | expected=200 actual=200
+PASS | POST /api/auth/login | expected=200 actual=200
+PASS | viewer GET /api/audit forbidden | expected=403 actual=403
+PASS | viewer POST verify forbidden | expected=403 actual=403
+PASS | POST /login (web session) | expected=303 actual=303
+PASS | GET /cases | expected=200 actual=200
+PASS | GET /cases/new | expected=200 actual=200
+PASS | GET /cases/CASE-TRAINING-001 | expected=200 actual=200
+PASS | GET /cases/CASE-TRAINING-001/custody | expected=200 actual=200
+PASS | GET /cases/CASE-TRAINING-001/timeline | expected=200 actual=200
+PASS | GET /cases/CASE-TRAINING-001/report | expected=200 actual=200
+PASS | GET /evidence | expected=200 actual=200
+PASS | GET /evidence/new | expected=200 actual=200
+PASS | GET /evidence/EV-0001 | expected=200 actual=200
+PASS | GET /evidence/EV-W0001 | expected=200 actual=200
+PASS | GET /reports/CASE-TRAINING-001.md | expected=200 actual=200
+PASS | GET /reports/CASE-TRAINING-001.html | expected=200 actual=200
+PASS | GET /reports/CASE-TRAINING-001.json | expected=200 actual=200
+PASS | POST /evidence/EV-0001/verify (CSRF form) | expected=303 actual=303
+PASS | POST /evidence/EV-0001/verify without CSRF rejected | expected=403 actual=403
+PASS | POST /logout | expected=303 actual=303
+PASS | GET /cases after logout redirects | expected=303 actual=303

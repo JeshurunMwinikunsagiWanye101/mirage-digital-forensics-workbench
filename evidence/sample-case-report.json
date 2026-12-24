@@ -1,0 +1,655 @@
+{
+  "generated_at": "2026-12-24T03:13:03.140246Z",
+  "tool": "Mirage Digital Forensics Investigation Workbench",
+  "case": {
+    "id": "CASE-TRAINING-001",
+    "title": "Training-lab suspicious login investigation",
+    "description": "Fabricated SSH and HTTP training telemetry for chain-of-custody demonstration.",
+    "status": "CLOSED",
+    "lead_investigator": "Lead Investigator",
+    "created_at": "2026-12-24T03:13:02.105373Z",
+    "updated_at": "2026-12-24T03:13:03.069514Z"
+  },
+  "summary": {
+    "status": "CLOSED",
+    "lead_investigator": "Lead Investigator",
+    "original_count": 4,
+    "working_count": 1,
+    "integrity_checks": 7,
+    "tampered_count": 1,
+    "custody_events": 3,
+    "notes": 2
+  },
+  "evidence": [
+    {
+      "id": "EV-W0001",
+      "case_id": "CASE-TRAINING-001",
+      "filename": "auth_training.log",
+      "category": "log",
+      "size_bytes": 877,
+      "acquisition_time": "2026-12-24T03:13:02.456708Z",
+      "source_description": "Working copy of EV-0001",
+      "sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
+      "kind": "WORKING",
+      "parent_evidence_id": "EV-0001",
+      "acquisition_notes": "Working copy for safe examination and tamper test",
+      "vault_relpath": "working/CASE-TRAINING-001/EV-W0001_auth_training.log",
+      "created_by": "demo_investigator",
+      "created_at": "2026-12-24T03:13:02.456708Z",
+      "last_integrity": {
+        "id": 7,
+        "evidence_id": "EV-W0001",
+        "case_id": "CASE-TRAINING-001",
+        "result": "TAMPERED",
+        "expected_sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
+        "observed_sha256": "86dd4eeee77d3313eab14430c7e70aa49a3e215bb628f0d25211877979b7923d",
+        "checked_at": "2026-12-24T03:13:03.017743Z",
+        "actor": "demo_investigator",
+        "actor_role": "investigator",
+        "notes": "Unauthorised modification of working copy detected"
+      },
+      "integrity_status": "TAMPERED"
+    },
+    {
+      "id": "EV-0001",
+      "case_id": "CASE-TRAINING-001",
+      "filename": "auth_training.log",
+      "category": "log",
+      "size_bytes": 877,
+      "acquisition_time": "2026-12-24T03:13:02.158735Z",
+      "source_description": "Fabricated SSH auth log from lab-host-01.training.local",
+      "sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
+      "kind": "ORIGINAL",
+      "parent_evidence_id": null,
+      "acquisition_notes": "Synthetic training acquisition; original stored read-only",
+      "vault_relpath": "originals/CASE-TRAINING-001/EV-0001_auth_training.log",
+      "created_by": "demo_investigator",
+      "created_at": "2026-12-24T03:13:02.158735Z",
+      "last_integrity": {
+        "id": 6,
+        "evidence_id": "EV-0001",
+        "case_id": "CASE-TRAINING-001",
+        "result": "INTACT",
+        "expected_sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
+        "observed_sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
+        "checked_at": "2026-12-24T03:13:02.981809Z",
+        "actor": "demo_investigator",
+        "actor_role": "investigator",
+        "notes": ""
+      },
+      "integrity_status": "INTACT"
+    },
+    {
+      "id": "EV-0002",
+      "case_id": "CASE-TRAINING-001",
+      "filename": "endpoint_inventory.csv",
+      "category": "csv",
+      "size_bytes": 539,
+      "acquisition_time": "2026-12-24T03:13:02.190744Z",
+      "source_description": "Fabricated endpoint inventory for asset correlation",
+      "sha256": "2807b57327c1538b4d14fd0209244beca58c6c906eccd5adb7c15839681925fb",
+      "kind": "ORIGINAL",
+      "parent_evidence_id": null,
+      "acquisition_notes": "Synthetic training acquisition; original stored read-only",
+      "vault_relpath": "originals/CASE-TRAINING-001/EV-0002_endpoint_inventory.csv",
+      "created_by": "demo_investigator",
+      "created_at": "2026-12-24T03:13:02.190744Z",
+      "last_integrity": {
+        "id": 2,
+        "evidence_id": "EV-0002",
+        "case_id": "CASE-TRAINING-001",
+        "result": "INTACT",
+        "expected_sha256": "2807b57327c1538b4d14fd0209244beca58c6c906eccd5adb7c15839681925fb",
+        "observed_sha256": "2807b57327c1538b4d14fd0209244beca58c6c906eccd5adb7c15839681925fb",
+        "checked_at": "2026-12-24T03:13:02.353588Z",
+        "actor": "demo_investigator",
+        "actor_role": "investigator",
+        "notes": ""
+      },
+      "integrity_status": "INTACT"
+    },
+    {
+      "id": "EV-0003",
+      "case_id": "CASE-TRAINING-001",
+      "filename": "analyst_seed_notes.txt",
+      "category": "text",
+      "size_bytes": 836,
+      "acquisition_time": "2026-12-24T03:13:02.222854Z",
+      "source_description": "Fabricated intake notes for the training lab",
+      "sha256": "751b7664ab9f916bc2c4863c84dd9da45444f1c3bb8e603ef9e258303d255008",
+      "kind": "ORIGINAL",
+      "parent_evidence_id": null,
+      "acquisition_notes": "Synthetic training acquisition; original stored read-only",
+      "vault_relpath": "originals/CASE-TRAINING-001/EV-0003_analyst_seed_notes.txt",
+      "created_by": "demo_investigator",
+      "created_at": "2026-12-24T03:13:02.222854Z",
+      "last_integrity": {
+        "id": 3,
+        "evidence_id": "EV-0003",
+        "case_id": "CASE-TRAINING-001",
+        "result": "INTACT",
+        "expected_sha256": "751b7664ab9f916bc2c4863c84dd9da45444f1c3bb8e603ef9e258303d255008",
+        "observed_sha256": "751b7664ab9f916bc2c4863c84dd9da45444f1c3bb8e603ef9e258303d255008",
+        "checked_at": "2026-12-24T03:13:02.386091Z",
+        "actor": "demo_investigator",
+        "actor_role": "investigator",
+        "notes": ""
+      },
+      "integrity_status": "INTACT"
+    },
+    {
+      "id": "EV-0004",
+      "case_id": "CASE-TRAINING-001",
+      "filename": "web_access_training.log",
+      "category": "log",
+      "size_bytes": 718,
+      "acquisition_time": "2026-12-24T03:13:02.257949Z",
+      "source_description": "Fabricated HTTP access log from lab-web-02.training.local",
+      "sha256": "a9ec132d132646566f84f5025afab20abb08ae2fec69582fced73807baefc35e",
+      "kind": "ORIGINAL",
+      "parent_evidence_id": null,
+      "acquisition_notes": "Synthetic training acquisition; original stored read-only",
+      "vault_relpath": "originals/CASE-TRAINING-001/EV-0004_web_access_training.log",
+      "created_by": "demo_investigator",
+      "created_at": "2026-12-24T03:13:02.257949Z",
+      "last_integrity": {
+        "id": 4,
+        "evidence_id": "EV-0004",
+        "case_id": "CASE-TRAINING-001",
+        "result": "INTACT",
+        "expected_sha256": "a9ec132d132646566f84f5025afab20abb08ae2fec69582fced73807baefc35e",
+        "observed_sha256": "a9ec132d132646566f84f5025afab20abb08ae2fec69582fced73807baefc35e",
+        "checked_at": "2026-12-24T03:13:02.416313Z",
+        "actor": "demo_investigator",
+        "actor_role": "investigator",
+        "notes": ""
+      },
+      "integrity_status": "INTACT"
+    }
+  ],
+  "integrity_checks": [
+    {
+      "id": 1,
+      "evidence_id": "EV-0001",
+      "case_id": "CASE-TRAINING-001",
+      "result": "INTACT",
+      "expected_sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
+      "observed_sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
+      "checked_at": "2026-12-24T03:13:02.308715Z",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "notes": ""
+    },
+    {
+      "id": 2,
+      "evidence_id": "EV-0002",
+      "case_id": "CASE-TRAINING-001",
+      "result": "INTACT",
+      "expected_sha256": "2807b57327c1538b4d14fd0209244beca58c6c906eccd5adb7c15839681925fb",
+      "observed_sha256": "2807b57327c1538b4d14fd0209244beca58c6c906eccd5adb7c15839681925fb",
+      "checked_at": "2026-12-24T03:13:02.353588Z",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "notes": ""
+    },
+    {
+      "id": 3,
+      "evidence_id": "EV-0003",
+      "case_id": "CASE-TRAINING-001",
+      "result": "INTACT",
+      "expected_sha256": "751b7664ab9f916bc2c4863c84dd9da45444f1c3bb8e603ef9e258303d255008",
+      "observed_sha256": "751b7664ab9f916bc2c4863c84dd9da45444f1c3bb8e603ef9e258303d255008",
+      "checked_at": "2026-12-24T03:13:02.386091Z",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "notes": ""
+    },
+    {
+      "id": 4,
+      "evidence_id": "EV-0004",
+      "case_id": "CASE-TRAINING-001",
+      "result": "INTACT",
+      "expected_sha256": "a9ec132d132646566f84f5025afab20abb08ae2fec69582fced73807baefc35e",
+      "observed_sha256": "a9ec132d132646566f84f5025afab20abb08ae2fec69582fced73807baefc35e",
+      "checked_at": "2026-12-24T03:13:02.416313Z",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "notes": ""
+    },
+    {
+      "id": 5,
+      "evidence_id": "EV-W0001",
+      "case_id": "CASE-TRAINING-001",
+      "result": "INTACT",
+      "expected_sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
+      "observed_sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
+      "checked_at": "2026-12-24T03:13:02.493785Z",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "notes": ""
+    },
+    {
+      "id": 6,
+      "evidence_id": "EV-0001",
+      "case_id": "CASE-TRAINING-001",
+      "result": "INTACT",
+      "expected_sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
+      "observed_sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
+      "checked_at": "2026-12-24T03:13:02.981809Z",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "notes": ""
+    },
+    {
+      "id": 7,
+      "evidence_id": "EV-W0001",
+      "case_id": "CASE-TRAINING-001",
+      "result": "TAMPERED",
+      "expected_sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
+      "observed_sha256": "86dd4eeee77d3313eab14430c7e70aa49a3e215bb628f0d25211877979b7923d",
+      "checked_at": "2026-12-24T03:13:03.017743Z",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "notes": "Unauthorised modification of working copy detected"
+    }
+  ],
+  "custody": [
+    {
+      "id": 1,
+      "case_id": "CASE-TRAINING-001",
+      "evidence_id": "EV-0001",
+      "from_custodian": "lab-operator",
+      "to_custodian": "evidence-custodian",
+      "reason": "Sealed original transferred to simulated vault custodian",
+      "event_time": "2026-12-24T03:13:02.528721Z",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "created_at": "2026-12-24T03:13:02.528721Z"
+    },
+    {
+      "id": 2,
+      "case_id": "CASE-TRAINING-001",
+      "evidence_id": "EV-W0001",
+      "from_custodian": "evidence-custodian",
+      "to_custodian": "lead-investigator",
+      "reason": "Working copy issued for examination",
+      "event_time": "2026-12-24T03:13:02.545520Z",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "created_at": "2026-12-24T03:13:02.545520Z"
+    },
+    {
+      "id": 3,
+      "case_id": "CASE-TRAINING-001",
+      "evidence_id": null,
+      "from_custodian": "lead-investigator",
+      "to_custodian": "review-board",
+      "reason": "Case-level finding summary handed to training review board",
+      "event_time": "2026-12-24T03:13:02.562589Z",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "created_at": "2026-12-24T03:13:02.562589Z"
+    }
+  ],
+  "notes": [
+    {
+      "id": 1,
+      "case_id": "CASE-TRAINING-001",
+      "author": "demo_investigator",
+      "author_role": "investigator",
+      "body": "Synthetic failed SSH attempts originate from RFC 5737 documentation range 198.51.100.77; no real host involved.",
+      "created_at": "2026-12-24T03:13:02.581038Z"
+    },
+    {
+      "id": 2,
+      "case_id": "CASE-TRAINING-001",
+      "author": "demo_admin",
+      "author_role": "admin",
+      "body": "Review confirms originals acquired read-only; working copy created before examination.",
+      "created_at": "2026-12-24T03:13:02.587931Z"
+    }
+  ],
+  "access_history": [
+    {
+      "id": 1,
+      "evidence_id": "EV-0001",
+      "case_id": "CASE-TRAINING-001",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "access_type": "METADATA",
+      "detail": "original acquired",
+      "accessed_at": "2026-12-24T03:13:02.166238Z"
+    },
+    {
+      "id": 2,
+      "evidence_id": "EV-0002",
+      "case_id": "CASE-TRAINING-001",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "access_type": "METADATA",
+      "detail": "original acquired",
+      "accessed_at": "2026-12-24T03:13:02.206821Z"
+    },
+    {
+      "id": 3,
+      "evidence_id": "EV-0003",
+      "case_id": "CASE-TRAINING-001",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "access_type": "METADATA",
+      "detail": "original acquired",
+      "accessed_at": "2026-12-24T03:13:02.238863Z"
+    },
+    {
+      "id": 4,
+      "evidence_id": "EV-0004",
+      "case_id": "CASE-TRAINING-001",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "access_type": "METADATA",
+      "detail": "original acquired",
+      "accessed_at": "2026-12-24T03:13:02.286603Z"
+    },
+    {
+      "id": 5,
+      "evidence_id": "EV-0001",
+      "case_id": "CASE-TRAINING-001",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "access_type": "HASH_CHECK",
+      "detail": "result=INTACT",
+      "accessed_at": "2026-12-24T03:13:02.330757Z"
+    },
+    {
+      "id": 6,
+      "evidence_id": "EV-0002",
+      "case_id": "CASE-TRAINING-001",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "access_type": "HASH_CHECK",
+      "detail": "result=INTACT",
+      "accessed_at": "2026-12-24T03:13:02.365360Z"
+    },
+    {
+      "id": 7,
+      "evidence_id": "EV-0003",
+      "case_id": "CASE-TRAINING-001",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "access_type": "HASH_CHECK",
+      "detail": "result=INTACT",
+      "accessed_at": "2026-12-24T03:13:02.400526Z"
+    },
+    {
+      "id": 8,
+      "evidence_id": "EV-0004",
+      "case_id": "CASE-TRAINING-001",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "access_type": "HASH_CHECK",
+      "detail": "result=INTACT",
+      "accessed_at": "2026-12-24T03:13:02.433039Z"
+    },
+    {
+      "id": 9,
+      "evidence_id": "EV-0001",
+      "case_id": "CASE-TRAINING-001",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "access_type": "VIEW",
+      "detail": "read to create working copy",
+      "accessed_at": "2026-12-24T03:13:02.468519Z"
+    },
+    {
+      "id": 10,
+      "evidence_id": "EV-W0001",
+      "case_id": "CASE-TRAINING-001",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "access_type": "HASH_CHECK",
+      "detail": "result=INTACT",
+      "accessed_at": "2026-12-24T03:13:02.511909Z"
+    },
+    {
+      "id": 11,
+      "evidence_id": "EV-0001",
+      "case_id": "CASE-TRAINING-001",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "access_type": "VIEW",
+      "detail": "evidence detail viewed",
+      "accessed_at": "2026-12-24T03:13:02.918358Z"
+    },
+    {
+      "id": 12,
+      "evidence_id": "EV-0001",
+      "case_id": "CASE-TRAINING-001",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "access_type": "DOWNLOAD",
+      "detail": "downloaded 877 bytes",
+      "accessed_at": "2026-12-24T03:13:02.949960Z"
+    },
+    {
+      "id": 13,
+      "evidence_id": "EV-0001",
+      "case_id": "CASE-TRAINING-001",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "access_type": "HASH_CHECK",
+      "detail": "result=INTACT",
+      "accessed_at": "2026-12-24T03:13:02.993506Z"
+    },
+    {
+      "id": 14,
+      "evidence_id": "EV-W0001",
+      "case_id": "CASE-TRAINING-001",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "access_type": "HASH_CHECK",
+      "detail": "result=TAMPERED",
+      "accessed_at": "2026-12-24T03:13:03.033092Z"
+    }
+  ],
+  "audit": [
+    {
+      "id": 4,
+      "timestamp": "2026-12-24T03:13:02.105373Z",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "action": "CASE_CREATED",
+      "target_type": "case",
+      "target_id": "CASE-TRAINING-001",
+      "detail": "status=OPEN lead=Lead Investigator"
+    },
+    {
+      "id": 5,
+      "timestamp": "2026-12-24T03:13:02.111754Z",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "action": "CASE_STATUS_CHANGED",
+      "target_type": "case",
+      "target_id": "CASE-TRAINING-001",
+      "detail": "OPEN->ACTIVE; reason=Evidence acquisition begins"
+    },
+    {
+      "id": 6,
+      "timestamp": "2026-12-24T03:13:02.142878Z",
+      "actor": "demo_investigator",
+      "actor_role": "investigator",
+      "action": "CASE_STATUS_TRANSITION_DENIED",
+      "target_type": "case",
+      "target_id": "CASE-TRAINING-001",
+      "detail": "ACTIVE->ACTIVE"
+    },
+    {
+      "id": 28,
+      "timestamp": "2026-12-24T03:13:03.077177Z",
+      "actor": "demo_admin",
+      "actor_role": "admin",
+      "action": "CASE_STATUS_CHANGED",
+      "target_type": "case",
+      "target_id": "CASE-TRAINING-001",
+      "detail": "ACTIVE->CLOSED; reason=Training scenario concluded"
+    },
+    {
+      "id": 29,
+      "timestamp": "2026-12-24T03:13:03.094752Z",
+      "actor": "demo_admin",
+      "actor_role": "admin",
+      "action": "CASE_STATUS_TRANSITION_DENIED",
+      "target_type": "case",
+      "target_id": "CASE-TRAINING-001",
+      "detail": "CLOSED->ACTIVE"
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-12-24T03:13:02.105373Z",
+      "category": "CASE_EVENT",
+      "actor": "Lead Investigator",
+      "summary": "Case CASE-TRAINING-001 opened (Training-lab suspicious login investigation)",
+      "detail": "Fabricated SSH and HTTP training telemetry for chain-of-custody demonstration."
+    },
+    {
+      "timestamp": "2026-12-24T03:13:02.111754Z",
+      "category": "CASE_STATUS_CHANGED",
+      "actor": "demo_investigator",
+      "summary": "Case Status Changed",
+      "detail": "OPEN->ACTIVE; reason=Evidence acquisition begins"
+    },
+    {
+      "timestamp": "2026-12-24T03:13:02.158735Z",
+      "category": "EVIDENCE_ACQUIRED",
+      "actor": "demo_investigator",
+      "summary": "ORIGINAL evidence EV-0001 recorded: auth_training.log",
+      "detail": "category=log sha256=4d8458a3015271ab..."
+    },
+    {
+      "timestamp": "2026-12-24T03:13:02.190744Z",
+      "category": "EVIDENCE_ACQUIRED",
+      "actor": "demo_investigator",
+      "summary": "ORIGINAL evidence EV-0002 recorded: endpoint_inventory.csv",
+      "detail": "category=csv sha256=2807b57327c1538b..."
+    },
+    {
+      "timestamp": "2026-12-24T03:13:02.222854Z",
+      "category": "EVIDENCE_ACQUIRED",
+      "actor": "demo_investigator",
+      "summary": "ORIGINAL evidence EV-0003 recorded: analyst_seed_notes.txt",
+      "detail": "category=text sha256=751b7664ab9f916b..."
+    },
+    {
+      "timestamp": "2026-12-24T03:13:02.257949Z",
+      "category": "EVIDENCE_ACQUIRED",
+      "actor": "demo_investigator",
+      "summary": "ORIGINAL evidence EV-0004 recorded: web_access_training.log",
+      "detail": "category=log sha256=a9ec132d13264656..."
+    },
+    {
+      "timestamp": "2026-12-24T03:13:02.308715Z",
+      "category": "INTEGRITY_CHECK",
+      "actor": "demo_investigator",
+      "summary": "SHA-256 check on EV-0001: INTACT",
+      "detail": "expected=4d8458a3015271ab... observed=4d8458a3015271ab..."
+    },
+    {
+      "timestamp": "2026-12-24T03:13:02.353588Z",
+      "category": "INTEGRITY_CHECK",
+      "actor": "demo_investigator",
+      "summary": "SHA-256 check on EV-0002: INTACT",
+      "detail": "expected=2807b57327c1538b... observed=2807b57327c1538b..."
+    },
+    {
+      "timestamp": "2026-12-24T03:13:02.386091Z",
+      "category": "INTEGRITY_CHECK",
+      "actor": "demo_investigator",
+      "summary": "SHA-256 check on EV-0003: INTACT",
+      "detail": "expected=751b7664ab9f916b... observed=751b7664ab9f916b..."
+    },
+    {
+      "timestamp": "2026-12-24T03:13:02.416313Z",
+      "category": "INTEGRITY_CHECK",
+      "actor": "demo_investigator",
+      "summary": "SHA-256 check on EV-0004: INTACT",
+      "detail": "expected=a9ec132d13264656... observed=a9ec132d13264656..."
+    },
+    {
+      "timestamp": "2026-12-24T03:13:02.456708Z",
+      "category": "EVIDENCE_ACQUIRED",
+      "actor": "demo_investigator",
+      "summary": "WORKING evidence EV-W0001 recorded: auth_training.log",
+      "detail": "category=log sha256=4d8458a3015271ab..."
+    },
+    {
+      "timestamp": "2026-12-24T03:13:02.493785Z",
+      "category": "INTEGRITY_CHECK",
+      "actor": "demo_investigator",
+      "summary": "SHA-256 check on EV-W0001: INTACT",
+      "detail": "expected=4d8458a3015271ab... observed=4d8458a3015271ab..."
+    },
+    {
+      "timestamp": "2026-12-24T03:13:02.528721Z",
+      "category": "CUSTODY_TRANSFER",
+      "actor": "demo_investigator",
+      "summary": "Custody EV-0001: lab-operator -> evidence-custodian",
+      "detail": "Sealed original transferred to simulated vault custodian"
+    },
+    {
+      "timestamp": "2026-12-24T03:13:02.545520Z",
+      "category": "CUSTODY_TRANSFER",
+      "actor": "demo_investigator",
+      "summary": "Custody EV-W0001: evidence-custodian -> lead-investigator",
+      "detail": "Working copy issued for examination"
+    },
+    {
+      "timestamp": "2026-12-24T03:13:02.562589Z",
+      "category": "CUSTODY_TRANSFER",
+      "actor": "demo_investigator",
+      "summary": "Custody CASE: lead-investigator -> review-board",
+      "detail": "Case-level finding summary handed to training review board"
+    },
+    {
+      "timestamp": "2026-12-24T03:13:02.581038Z",
+      "category": "NOTE",
+      "actor": "demo_investigator",
+      "summary": "Investigator note #1",
+      "detail": "Synthetic failed SSH attempts originate from RFC 5737 documentation range 198.51.100.77; no real host involved."
+    },
+    {
+      "timestamp": "2026-12-24T03:13:02.587931Z",
+      "category": "NOTE",
+      "actor": "demo_admin",
+      "summary": "Investigator note #2",
+      "detail": "Review confirms originals acquired read-only; working copy created before examination."
+    },
+    {
+      "timestamp": "2026-12-24T03:13:02.981809Z",
+      "category": "INTEGRITY_CHECK",
+      "actor": "demo_investigator",
+      "summary": "SHA-256 check on EV-0001: INTACT",
+      "detail": "expected=4d8458a3015271ab... observed=4d8458a3015271ab..."
+    },
+    {
+      "timestamp": "2026-12-24T03:13:03.017743Z",
+      "category": "INTEGRITY_CHECK",
+      "actor": "demo_investigator",
+      "summary": "SHA-256 check on EV-W0001: TAMPERED",
+      "detail": "Unauthorised modification of working copy detected"
+    },
+    {
+      "timestamp": "2026-12-24T03:13:03.077177Z",
+      "category": "CASE_STATUS_CHANGED",
+      "actor": "demo_admin",
+      "summary": "Case Status Changed",
+      "detail": "ACTIVE->CLOSED; reason=Training scenario concluded"
+    }
+  ],
+  "conclusions": [
+    "Case CASE-TRAINING-001 is currently CLOSED, led by Lead Investigator.",
+    "Inventory contains 4 ORIGINAL and 1 WORKING evidence item(s); 3 chain-of-custody transfer event(s) are recorded.",
+    "No integrity discrepancy was recorded against ORIGINAL evidence in this synthetic training case.",
+    "Tamper detection observed on WORKING copy/copies: EV-W0001. Original evidence remained unchanged.",
+    "All data in this report is synthetic training material; findings apply only to the fabricated lab scenario."
+  ]
+}

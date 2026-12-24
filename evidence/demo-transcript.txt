@@ -1,0 +1,116 @@
+========================================================================
+MIRAGE DIGITAL FORENSICS INVESTIGATION WORKBENCH - SYNTHETIC DEMO
+Identity: Mirage | Cybersecurity Analyst | SOC Operations | Digital Forensics
+Student at UMaT, Ghana; awaiting NextPath Ghana certificate (not awarded).
+All artefacts are fabricated training data. No real private data or malware.
+========================================================================
+Demo run UTC: 2026-12-24T03:13:01.244990Z
+Synthetic ephemeral demo password (not a real secret): FXc8cikUoVzivSLnS4YX3Q
+
+[01] Initialise SQLite schema and local RBAC accounts
+------------------------------------------------------------------------
+  created user=demo_admin role=admin hash=pbkdf2_sha256 (salted)
+  created user=demo_investigator role=investigator hash=pbkdf2_sha256 (salted)
+  created user=demo_viewer role=viewer hash=pbkdf2_sha256 (salted)
+  password authentication verified for all three roles
+
+[02] Create forensic case and enforce status transition OPEN -> ACTIVE
+------------------------------------------------------------------------
+  case=CASE-TRAINING-001 status=OPEN lead=Lead Investigator
+  transition OPEN -> ACTIVE -> ACTIVE
+  denied illegal transition ACTIVE -> ACTIVE: Illegal status transition ACTIVE -> ACTIVE
+
+[03] Acquire four synthetic ORIGINAL evidence files (read-only reference)
+------------------------------------------------------------------------
+  EV-0001 ORIGINAL auth_training.log          bytes= 877 sha256=4d8458a3015271ab2f281f0d...
+  EV-0002 ORIGINAL endpoint_inventory.csv     bytes= 539 sha256=2807b57327c1538b4d14fd02...
+  EV-0003 ORIGINAL analyst_seed_notes.txt     bytes= 836 sha256=751b7664ab9f916bc2c4863c...
+  EV-0004 ORIGINAL web_access_training.log    bytes= 718 sha256=a9ec132d132646566f84f502...
+
+[04] Verify SHA-256 integrity of all ORIGINAL evidence
+------------------------------------------------------------------------
+  EV-0001: INTACT (checked by demo_investigator)
+  EV-0002: INTACT (checked by demo_investigator)
+  EV-0003: INTACT (checked by demo_investigator)
+  EV-0004: INTACT (checked by demo_investigator)
+
+[05] Create WORKING copy of EV-0001 and verify it is intact
+------------------------------------------------------------------------
+  EV-W0001 WORKING parent=EV-0001 sha256=4d8458a3015271ab2f281f0d... path=working/CASE-TRAINING-001/EV-W0001_auth_training.log
+  EV-W0001: INTACT
+
+[06] Append chain-of-custody transfers (no update/delete endpoints)
+------------------------------------------------------------------------
+  custody #1 EV-0001: lab-operator -> evidence-custodian (Sealed original transferred to simulated vault custodian)
+  custody #2 EV-W0001: evidence-custodian -> lead-investigator (Working copy issued for examination)
+  custody #3 CASE: lead-investigator -> review-board (Case-level finding summary handed to training review board)
+
+[07] Add investigator notes
+------------------------------------------------------------------------
+  note #1 by demo_investigator: Synthetic failed SSH attempts originate from RFC 5737 documentation range 198.51...
+  note #2 by demo_admin: Review confirms originals acquired read-only; working copy created before examin...
+
+[08] Log evidence access (view / download)
+------------------------------------------------------------------------
+  API GET /api/evidence/EV-0001 -> 200 (VIEW logged)
+  API GET /api/evidence/EV-0001/download -> 200 bytes=877 (DOWNLOAD logged)
+
+[09] Tamper ONLY the WORKING copy on disk to demonstrate SHA-256 detection
+------------------------------------------------------------------------
+  appended synthetic tamper marker to working/CASE-TRAINING-001/EV-W0001_auth_training.log
+  ORIGINAL EV-0001 -> INTACT
+  WORKING  EV-W0001 -> TAMPERED (expected 4d8458a3015271ab... observed 86dd4eeee77d3313...)
+
+[10] Attempt to mutate evidence record via API: denied and audited
+------------------------------------------------------------------------
+  PATCH /api/evidence/EV-0001 -> 403: Evidence records are immutable; use working copies
+  audit record: action=EVIDENCE_MODIFICATION_DENIED actor=demo_investigator target=EV-0001
+
+[11] Close case and verify terminal status enforcement
+------------------------------------------------------------------------
+  denied reopen CLOSED -> ACTIVE: Illegal status transition CLOSED -> ACTIVE
+
+[12] Generate final case report (Markdown + HTML + JSON) from live SQLite data
+------------------------------------------------------------------------
+  MD report written: evidence/sample-case-report.md (9388 bytes)
+  HTML report written: evidence/sample-case-report.html (13182 bytes)
+  JSON report written: evidence/sample-case-report.json (24423 bytes)
+  report summary: {'status': 'CLOSED', 'lead_investigator': 'Lead Investigator', 'original_count': 4, 'working_count': 1, 'integrity_checks': 7, 'tampered_count': 1, 'custody_events': 3, 'notes': 2}
+  conclusion: Case CASE-TRAINING-001 is currently CLOSED, led by Lead Investigator.
+  conclusion: Inventory contains 4 ORIGINAL and 1 WORKING evidence item(s); 3 chain-of-custody transfer event(s) are recorded.
+  conclusion: No integrity discrepancy was recorded against ORIGINAL evidence in this synthetic training case.
+  conclusion: Tamper detection observed on WORKING copy/copies: EV-W0001. Original evidence remained unchanged.
+  conclusion: All data in this report is synthetic training material; findings apply only to the fabricated lab scenario.
+
+[13] Verify server-rendered HTML UI routes with TestClient
+------------------------------------------------------------------------
+  PASS unauthenticated GET /cases redirects: HTTP 303 (expected 303)
+  PASS GET /login: HTTP 200 (expected 200)
+  PASS GET /api/health: HTTP 200 (expected 200)
+  PASS POST /api/auth/login: HTTP 200 (expected 200)
+  PASS viewer GET /api/audit forbidden: HTTP 403 (expected 403)
+  PASS viewer POST verify forbidden: HTTP 403 (expected 403)
+  PASS POST /login (web session): HTTP 303 (expected 303)
+  PASS GET /cases: HTTP 200 (expected 200)
+  PASS GET /cases/new: HTTP 200 (expected 200)
+  PASS GET /cases/CASE-TRAINING-001: HTTP 200 (expected 200)
+  PASS GET /cases/CASE-TRAINING-001/custody: HTTP 200 (expected 200)
+  PASS GET /cases/CASE-TRAINING-001/timeline: HTTP 200 (expected 200)
+  PASS GET /cases/CASE-TRAINING-001/report: HTTP 200 (expected 200)
+  PASS GET /evidence: HTTP 200 (expected 200)
+  PASS GET /evidence/new: HTTP 200 (expected 200)
+  PASS GET /evidence/EV-0001: HTTP 200 (expected 200)
+  PASS GET /evidence/EV-W0001: HTTP 200 (expected 200)
+  PASS GET /reports/CASE-TRAINING-001.md: HTTP 200 (expected 200)
+  PASS GET /reports/CASE-TRAINING-001.html: HTTP 200 (expected 200)
+  PASS GET /reports/CASE-TRAINING-001.json: HTTP 200 (expected 200)
+  PASS POST /evidence/EV-0001/verify (CSRF form): HTTP 303 (expected 303)
+  PASS POST /evidence/EV-0001/verify without CSRF rejected: HTTP 403 (expected 403)
+  PASS POST /logout: HTTP 303 (expected 303)
+  PASS GET /cases after logout redirects: HTTP 303 (expected 303)
+
+[14] Final database counts
+------------------------------------------------------------------------
+  cases=1 evidence=5 custody=3 notes=2 access_events=17 timeline_events=25
+
+DEMO COMPLETE - synthetic training workflow executed successfully.
