@@ -30,7 +30,8 @@ def add_note(db: Database, *, case_id: str, body: str, actor: dict[str, Any]) ->
             detail=f"case={case_id} chars={len(text)}",
         )
     row = db.fetchone("SELECT * FROM notes WHERE id = ?", (note_id,))
-    assert row is not None
+    if row is None:
+        raise RuntimeError(f"Note {note_id} not found after insert")
     return row
 
 

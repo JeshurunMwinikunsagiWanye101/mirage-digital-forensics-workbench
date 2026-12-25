@@ -77,7 +77,7 @@ def safe_vault_path(vault_root: Path, relpath: str) -> Path:
     """Resolve a relative path strictly inside the evidence vault root."""
     if not isinstance(relpath, str) or not relpath:
         raise SecurityError("Vault path is required")
-    if relpath.startswith("/") or relpath.startswith("\\") or ":" in relpath:
+    if relpath.startswith(("/", "\\")) or ":" in relpath:
         raise SecurityError("Absolute paths are not permitted")
     parts = relpath.replace("\\", "/").split("/")
     if any(part in ("", ".", "..") for part in parts):

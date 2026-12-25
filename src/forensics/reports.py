@@ -10,9 +10,9 @@ from typing import Any
 from jinja2 import Environment, select_autoescape
 
 from .cases import require_case
+from .custody import list_custody
 from .db import Database, utc_now
 from .evidence import list_access_history, list_evidence
-from .custody import list_custody
 from .notes import list_notes
 
 REPORT_AUDIT_ACTIONS = {
@@ -88,8 +88,8 @@ def _conclusions(case: dict[str, Any], evidence: list[dict[str, Any]], custody: 
     bad_working = [e for e in working if (e.get("last_integrity") or {}).get("result") in ("TAMPERED", "MISSING")]
     lines = [
         f"Case {case['id']} is currently {case['status']}, led by {case['lead_investigator']}.",
-        f"Inventory contains {len(originals)} ORIGINAL and {len(working)} WORKING evidence item(s); "
-        f"{len(custody)} chain-of-custody transfer event(s) are recorded.",
+        (f"Inventory contains {len(originals)} ORIGINAL and {len(working)} WORKING evidence item(s); "
+        f"{len(custody)} chain-of-custody transfer event(s) are recorded."),
     ]
     if bad_originals:
         lines.append("ALERT: integrity discrepancy detected on ORIGINAL evidence: " + ", ".join(e["id"] for e in bad_originals) + ". Escalate acquisition review.")

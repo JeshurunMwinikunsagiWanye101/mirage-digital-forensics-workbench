@@ -9,7 +9,13 @@ from typing import Any
 
 from .cases import require_case
 from .db import Database, utc_now
-from .security import SecurityError, safe_vault_path, sanitize_filename, sha256_bytes, sha256_file
+from .security import (
+    SecurityError,
+    safe_vault_path,
+    sanitize_filename,
+    sha256_bytes,
+    sha256_file,
+)
 
 EVIDENCE_ID_RE = re.compile(r"^EV-[A-Za-z0-9_-]{1,40}$")
 CATEGORIES = ("log", "csv", "text", "config", "binary", "other")
@@ -228,7 +234,8 @@ def verify_integrity(db: Database, evidence_id: str, actor: dict[str, Any], note
     _log_access(db, evidence_id=evidence_id, case_id=item["case_id"], actor=actor,
                 access_type="HASH_CHECK", detail=f"result={result}")
     updated = get_evidence(db, evidence_id, actor=actor, log_view=False)
-    assert updated is not None
+    if updated is None:
+        raise RuntimeError(f"Evidence {evidence_id} not found after integrity check")
     updated["last_check"] = {
         "result": result, "expected_sha256": expected, "observed_sha256": observed,
         "checked_at": now, "actor": actor["username"],

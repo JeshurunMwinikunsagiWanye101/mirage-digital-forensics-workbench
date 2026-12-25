@@ -5,7 +5,14 @@ from __future__ import annotations
 import pytest
 from fastapi.testclient import TestClient
 
-from forensics.cases import CaseError, create_case, get_case, list_cases, update_case_details, update_case_status
+from forensics.cases import (
+    CaseError,
+    create_case,
+    get_case,
+    list_cases,
+    update_case_details,
+    update_case_status,
+)
 from forensics.db import Database
 
 

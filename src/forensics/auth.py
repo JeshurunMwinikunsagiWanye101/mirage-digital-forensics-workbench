@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import logging
 import sqlite3
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from fastapi import HTTPException, Request, status
 
-from .config import Settings, get_settings
 from .db import Database, utc_now
 from .security import SecurityError, SessionManager, hash_password, verify_password
 
@@ -196,8 +196,24 @@ def audit_action(
 
 
 __all__ = [
-    "AuthError", "ROLES", "SESSION_COOKIE", "CSRF_COOKIE", "create_user", "authenticate",
-    "list_users", "user_by_id", "issue_session", "resolve_token", "extract_token",
-    "get_optional_session", "require_role", "require_auth", "require_investigator",
-    "require_admin", "audit_action", "get_db", "get_session_manager", "SecurityError",
+    "CSRF_COOKIE",
+    "ROLES",
+    "SESSION_COOKIE",
+    "AuthError",
+    "SecurityError",
+    "audit_action",
+    "authenticate",
+    "create_user",
+    "extract_token",
+    "get_db",
+    "get_optional_session",
+    "get_session_manager",
+    "issue_session",
+    "list_users",
+    "require_admin",
+    "require_auth",
+    "require_investigator",
+    "require_role",
+    "resolve_token",
+    "user_by_id",
 ]

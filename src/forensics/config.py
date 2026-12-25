@@ -37,7 +37,7 @@ class Settings:
     ephemeral_secret: bool = False
 
     @classmethod
-    def from_env(cls, base_dir: Path | None = None) -> "Settings":
+    def from_env(cls, base_dir: Path | None = None) -> Settings:
         root = Path(base_dir) if base_dir else PROJECT_ROOT
         _load_dotenv(root / ".env")
         raw_secret = os.environ.get("FORENSICS_SECRET_KEY", "").strip()

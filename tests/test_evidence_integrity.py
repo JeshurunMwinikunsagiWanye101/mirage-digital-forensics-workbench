@@ -10,8 +10,15 @@ from fastapi.testclient import TestClient
 
 from forensics.db import Database
 from forensics.evidence import (
-    EvidenceError, create_working_copy, get_evidence, import_evidence,
-    latest_integrity, list_evidence, read_evidence_bytes, safe_vault_path, verify_integrity,
+    EvidenceError,
+    create_working_copy,
+    get_evidence,
+    import_evidence,
+    latest_integrity,
+    list_evidence,
+    read_evidence_bytes,
+    safe_vault_path,
+    verify_integrity,
 )
 
 

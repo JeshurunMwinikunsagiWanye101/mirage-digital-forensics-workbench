@@ -10,7 +10,13 @@ from forensics.custody import record_transfer
 from forensics.db import Database
 from forensics.evidence import create_working_copy, import_evidence, verify_integrity
 from forensics.notes import add_note
-from forensics.reports import build_report_data, generate_report, render_html, render_json, render_markdown
+from forensics.reports import (
+    build_report_data,
+    generate_report,
+    render_html,
+    render_json,
+    render_markdown,
+)
 
 
 def _populate(db: Database, inv):
@@ -48,7 +54,7 @@ def test_generate_report_writes_files_and_audits(db: Database, users, seeded_cas
     inv = users["investigator"]
     _populate(db, inv)
     result = generate_report(db, seeded_case, inv, output_dir=tmp_path / "out")
-    assert all(path.is_file() for path in map(lambda p: __import__("pathlib").Path(p), result["files"].values()))
+    assert all(path.is_file() for path in (__import__("pathlib").Path(p) for p in result["files"].values()))
     audit = db.fetchall("SELECT * FROM audit_log WHERE action = 'REPORT_GENERATED'")
     assert len(audit) == 1 and audit[0]["actor"] == "inv1"
 

@@ -4,8 +4,8 @@ Identity: Mirage | Cybersecurity Analyst | SOC Operations | Digital Forensics
 Student at UMaT, Ghana; awaiting NextPath Ghana certificate (not awarded).
 All artefacts are fabricated training data. No real private data or malware.
 ========================================================================
-Demo run UTC: 2026-12-24T03:13:01.244990Z
-Synthetic ephemeral demo password (not a real secret): FXc8cikUoVzivSLnS4YX3Q
+Demo run UTC: 2026-12-25T00:48:37.223058Z
+Synthetic ephemeral demo password (not a real secret): D33gtKrrRgXmXdMAk5ZS5A
 
 [01] Initialise SQLite schema and local RBAC accounts
 ------------------------------------------------------------------------

@@ -1,5 +1,7 @@
 """FastAPI application: JSON REST API + server-rendered Jinja2 HTML UI."""
 
+# ruff: noqa: B008  # FastAPI Depends() in parameter defaults is the framework idiom
+
 from __future__ import annotations
 
 import base64
@@ -16,25 +18,61 @@ from fastapi.templating import Jinja2Templates
 
 from . import __version__
 from .auth import (
-    CSRF_COOKIE, ROLES, SESSION_COOKIE, AuthError, authenticate, audit_action,
-    create_user, get_db, get_optional_session, issue_session, list_users,
-    require_admin, require_auth, require_investigator,
+    CSRF_COOKIE,
+    ROLES,
+    SESSION_COOKIE,
+    AuthError,
+    audit_action,
+    authenticate,
+    create_user,
+    get_optional_session,
+    issue_session,
+    list_users,
+    require_admin,
+    require_auth,
+    require_investigator,
 )
-from .cases import CaseError, create_case, get_case, list_cases, update_case_details, update_case_status
+from .cases import (
+    CaseError,
+    create_case,
+    get_case,
+    list_cases,
+    update_case_details,
+    update_case_status,
+)
 from .config import Settings, get_settings
 from .custody import CustodyError, list_custody, record_transfer
 from .db import Database
 from .evidence import (
-    EvidenceError, create_working_copy, get_evidence, import_evidence,
-    list_access_history, list_evidence, log_denied_modification, read_evidence_bytes,
+    EvidenceError,
+    create_working_copy,
+    get_evidence,
+    import_evidence,
+    list_access_history,
+    list_evidence,
+    log_denied_modification,
+    read_evidence_bytes,
     verify_integrity,
 )
 from .notes import NoteError, add_note, list_notes
-from .reports import build_report_data, generate_report, render_html, render_json, render_markdown
+from .reports import (
+    build_report_data,
+    generate_report,
+    render_html,
+    render_json,
+    render_markdown,
+)
 from .schemas import (
-    CaseCreateRequest, CaseStatusRequest, CaseUpdateRequest, CustodyCreateRequest,
-    EvidenceImportRequest, IntegrityVerifyRequest, LoginRequest, NoteCreateRequest,
-    UserCreateRequest, WorkingCopyRequest,
+    CaseCreateRequest,
+    CaseStatusRequest,
+    CaseUpdateRequest,
+    CustodyCreateRequest,
+    EvidenceImportRequest,
+    IntegrityVerifyRequest,
+    LoginRequest,
+    NoteCreateRequest,
+    UserCreateRequest,
+    WorkingCopyRequest,
 )
 from .security import SecurityError, SessionManager
 
@@ -181,7 +219,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         ctx, resp = await _guard(request, *ROLES)
         if resp:
             return resp
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         audit_action(db, actor=ctx["user"], action="LOGOUT", target_type="user",
                      target_id=ctx["user"]["username"], detail="web session ended")
         out = RedirectResponse(url="/login", status_code=303)
@@ -209,7 +248,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         ctx, resp = await _guard(request, "admin", "investigator")
         if resp:
             return resp
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         form = await request.form()
         try:
             case = create_case(
@@ -248,7 +288,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         ctx, resp = await _guard(request, "admin", "investigator")
         if resp:
             return resp
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         form = await request.form()
         try:
             update_case_status(db, case_id, str(form.get("status", "")).strip(),
@@ -262,7 +303,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         ctx, resp = await _guard(request, "admin", "investigator")
         if resp:
             return resp
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         form = await request.form()
         try:
             add_note(db, case_id=case_id, body=str(form.get("body", "")), actor=ctx["user"])
@@ -291,7 +333,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         ctx, resp = await _guard(request, "admin", "investigator")
         if resp:
             return resp
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         form = await request.form()
         ev_id = str(form.get("evidence_id", "")).strip() or None
         try:
@@ -339,7 +382,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         ctx, resp = await _guard(request, *ROLES)
         if resp:
             return resp
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         try:
             if get_case(db, case_id) is None:
                 return _error_page(request, 404, "Case not found")
@@ -368,7 +412,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         ctx, resp = await _guard(request, "admin", "investigator")
         if resp:
             return resp
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         form = await request.form()
         upload = form.get("evidence_file")
         if upload is None or not hasattr(upload, "read"):
@@ -397,7 +442,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         ctx, resp = await _guard(request, *ROLES)
         if resp:
             return resp
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         try:
             item = get_evidence(db, evidence_id, actor=ctx["user"], log_view=True)
             if item is None:
@@ -420,7 +466,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         ctx, resp = await _guard(request, "admin", "investigator")
         if resp:
             return resp
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         try:
             result = verify_integrity(db, evidence_id, actor=ctx["user"])
         except (EvidenceError, SecurityError, ValueError) as exc:
@@ -433,7 +480,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         ctx, resp = await _guard(request, "admin", "investigator")
         if resp:
             return resp
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         try:
             copy = create_working_copy(db, evidence_id=evidence_id, actor=ctx["user"])
         except (EvidenceError, SecurityError, ValueError) as exc:
@@ -445,7 +493,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         ctx, resp = await _guard(request, *ROLES)
         if resp:
             return resp
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         try:
             data, item = read_evidence_bytes(db, evidence_id, actor=ctx["user"])
         except (EvidenceError, SecurityError, ValueError) as exc:
@@ -472,18 +521,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         token, csrf = issue_session(sessions, user)
         audit_action(db, actor=user, action="LOGIN_SUCCESS", target_type="user",
                      target_id=user["username"], detail="api token issued")
-        return {"access_token": token, "csrf_token": csrf, "token_type": "bearer", "user": user}
+        return {"access_token": token, "csrf_token": csrf, "token_type": "bearer", "user": user}  # nosec B105
 
     @app.post("/api/auth/logout", dependencies=[Depends(require_auth)])
     async def api_logout(ctx: dict[str, Any] = Depends(get_optional_session)):
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         audit_action(db, actor=ctx["user"], action="LOGOUT", target_type="user",
                      target_id=ctx["user"]["username"], detail="api session ended")
         return {"status": "ok"}
 
     @app.get("/api/auth/me", dependencies=[Depends(require_auth)])
     async def api_me(ctx: dict[str, Any] = Depends(get_optional_session)):
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         return {"user": ctx["user"], "csrf_token": ctx["csrf_token"]}
 
     @app.get("/api/cases", dependencies=[Depends(require_auth)])
@@ -492,7 +543,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.post("/api/cases", status_code=201, dependencies=[Depends(require_investigator)])
     async def api_create_case(payload: CaseCreateRequest, ctx: dict[str, Any] = Depends(get_optional_session)):
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         return create_case(db, case_id=payload.case_id, title=payload.title,
                            description=payload.description,
                            lead_investigator=payload.lead_investigator, actor=ctx["user"])
@@ -508,7 +560,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.patch("/api/cases/{case_id}", dependencies=[Depends(require_investigator)])
     async def api_update_case(case_id: str, payload: CaseUpdateRequest,
                               ctx: dict[str, Any] = Depends(get_optional_session)):
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         return update_case_details(db, case_id, actor=ctx["user"],
                                    title=payload.title, description=payload.description,
                                    lead_investigator=payload.lead_investigator)
@@ -516,7 +569,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.post("/api/cases/{case_id}/status", dependencies=[Depends(require_investigator)])
     async def api_case_status(case_id: str, payload: CaseStatusRequest,
                               ctx: dict[str, Any] = Depends(get_optional_session)):
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         return update_case_status(db, case_id, payload.status, actor=ctx["user"], reason=payload.reason)
 
     @app.get("/api/cases/{case_id}/notes", dependencies=[Depends(require_auth)])
@@ -526,7 +580,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.post("/api/cases/{case_id}/notes", status_code=201, dependencies=[Depends(require_investigator)])
     async def api_add_note(case_id: str, payload: NoteCreateRequest,
                            ctx: dict[str, Any] = Depends(get_optional_session)):
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         return add_note(db, case_id=case_id, body=payload.body, actor=ctx["user"])
 
     @app.get("/api/cases/{case_id}/custody", dependencies=[Depends(require_auth)])
@@ -540,7 +595,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.post("/api/cases/{case_id}/custody", status_code=201, dependencies=[Depends(require_investigator)])
     async def api_add_custody(case_id: str, payload: CustodyCreateRequest,
                               ctx: dict[str, Any] = Depends(get_optional_session)):
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         if payload.case_id != case_id:
             raise HTTPException(status_code=400, detail="case_id in body does not match URL")
         return record_transfer(db, case_id=case_id, evidence_id=payload.evidence_id,
@@ -560,7 +616,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/api/cases/{case_id}/report/{fmt}", dependencies=[Depends(require_auth)])
     async def api_report_download(case_id: str, fmt: str,
                                   ctx: dict[str, Any] = Depends(get_optional_session)):
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         try:
             get_case(db, case_id)
             return _report_response(case_id, fmt, ctx["user"])
@@ -574,7 +631,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.post("/api/evidence", status_code=201, dependencies=[Depends(require_investigator)])
     async def api_import_evidence(payload: EvidenceImportRequest,
                                   ctx: dict[str, Any] = Depends(get_optional_session)):
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         try:
             content = base64.b64decode(payload.content_b64, validate=True)
         except (binascii.Error, ValueError) as exc:
@@ -590,7 +648,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/api/evidence/{evidence_id}", dependencies=[Depends(require_auth)])
     async def api_get_evidence(evidence_id: str,
                                ctx: dict[str, Any] = Depends(get_optional_session)):
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         item = get_evidence(db, evidence_id, actor=ctx["user"], log_view=True)
         if not item:
             raise HTTPException(status_code=404, detail="Evidence not found")
@@ -601,14 +660,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.post("/api/evidence/{evidence_id}/verify", dependencies=[Depends(require_investigator)])
     async def api_verify(evidence_id: str, payload: IntegrityVerifyRequest,
                          ctx: dict[str, Any] = Depends(get_optional_session)):
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         return verify_integrity(db, evidence_id, actor=ctx["user"], notes=payload.notes)
 
     @app.post("/api/evidence/{evidence_id}/working-copy", status_code=201,
               dependencies=[Depends(require_investigator)])
     async def api_working_copy(evidence_id: str, payload: WorkingCopyRequest,
                                ctx: dict[str, Any] = Depends(get_optional_session)):
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         return create_working_copy(db, evidence_id=evidence_id, actor=ctx["user"],
                                    new_evidence_id=payload.new_evidence_id,
                                    examination_notes=payload.examination_notes)
@@ -616,7 +677,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/api/evidence/{evidence_id}/download", dependencies=[Depends(require_auth)])
     async def api_download_evidence(evidence_id: str,
                                     ctx: dict[str, Any] = Depends(get_optional_session)):
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         data, item = read_evidence_bytes(db, evidence_id, actor=ctx["user"])
         return Response(content=data, media_type="application/octet-stream",
                         headers={"Content-Disposition": f'attachment; filename="{item["filename"]}"'})
@@ -625,7 +687,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                    dependencies=[Depends(require_investigator)])
     async def api_deny_evidence_mutation(request: Request, evidence_id: str,
                                          ctx: dict[str, Any] = Depends(get_optional_session)):
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         log_denied_modification(db, evidence_id, ctx["user"], f"HTTP {request.method}")
         raise HTTPException(status_code=403, detail="Evidence records are immutable; use working copies")
 
@@ -645,7 +708,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.post("/api/users", status_code=201, dependencies=[Depends(require_admin)])
     async def api_create_user(payload: UserCreateRequest,
                               ctx: dict[str, Any] = Depends(get_optional_session)):
-        assert ctx
+        if ctx is None:  # guarded by _guard/require_auth; explicit check, not assert
+            raise RuntimeError("Authenticated context missing")
         return create_user(db, username=payload.username, password=payload.password,
                            role=payload.role, display_name=payload.display_name,
                            actor=ctx["user"])

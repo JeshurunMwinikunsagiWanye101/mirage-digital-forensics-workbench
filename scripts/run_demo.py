@@ -211,6 +211,8 @@ def main() -> int:
             src = Path(path)
             dst = EVIDENCE_DIR / f"sample-case-report.{fmt}"
             dst.write_bytes(src.read_bytes())
+            if src.resolve() != dst.resolve():
+                src.unlink(missing_ok=True)
             t.log(f"  {fmt.upper()} report written: evidence/{dst.name} ({dst.stat().st_size} bytes)")
         data = generated["data"]
         t.log(f"  report summary: {data['summary']}")

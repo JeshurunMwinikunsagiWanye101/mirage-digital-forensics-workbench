@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .auth import AuthError, create_user
 from .cases import CaseError, list_cases
-from .config import Settings, get_settings
+from .config import get_settings
 from .db import Database
 from .evidence import EvidenceError, get_evidence, verify_integrity
 from .reports import generate_report
@@ -98,6 +98,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{fmt.upper()}: {path}")
         elif args.command == "serve":
             import uvicorn
+
             from .web import create_app
             app = create_app(cfg)
             uvicorn.run(app, host=args.host, port=args.port, log_level="info")

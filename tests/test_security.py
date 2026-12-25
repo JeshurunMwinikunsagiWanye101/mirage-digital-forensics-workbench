@@ -7,7 +7,6 @@ import base64
 import pytest
 from fastapi.testclient import TestClient
 
-from forensics.cases import create_case
 from forensics.security import SecurityError, safe_vault_path, sanitize_filename
 
 

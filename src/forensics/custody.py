@@ -53,7 +53,8 @@ def record_transfer(
             detail=f"case={case_id} evidence={evidence_id or 'CASE'} {frm}->{to}",
         )
     row = db.fetchone("SELECT * FROM custody_events WHERE id = ?", (event_id,))
-    assert row is not None
+    if row is None:
+        raise RuntimeError(f"Custody event {event_id} not found after insert")
     return row
 
 
@@ -66,4 +67,6 @@ def list_custody(db: Database, case_id: str | None = None, evidence_id: str | No
         clauses.append("evidence_id = ?")
         params.append(evidence_id)
     where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
-    return db.fetchall(f"SELECT * FROM custody_events {where} ORDER BY event_time ASC, id ASC", tuple(params))
+    # Clauses are internal constants ("case_id = ?"); values stay bound parameters.
+    sql = f"SELECT * FROM custody_events {where} ORDER BY event_time ASC, id ASC"  # nosec B608
+    return db.fetchall(sql, tuple(params))

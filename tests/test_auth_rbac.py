@@ -60,7 +60,7 @@ def test_api_rbac_enforcement(client: TestClient, auth_headers):
 
 
 def test_ui_rbac_hides_and_enforces(client: TestClient, auth_headers):
-    viewer = auth_headers("view1")
+    auth_headers("view1")
     # UI routes use cookies; log in via web form to obtain session + CSRF.
     r = client.post("/login", data={"username": "view1", "password": TEST_PASSWORD}, follow_redirects=False)
     assert r.status_code == 303
