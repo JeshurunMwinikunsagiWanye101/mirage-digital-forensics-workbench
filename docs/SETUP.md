@@ -66,7 +66,7 @@ A synthetic ephemeral password is generated and printed in the transcript unless
 
 ```powershell
 $env:PYTHONPATH = "src"
-$env:FORENSICS_SECRET_KEY = "replace-with-random-secret"
+$env:FORENSICS_SECRET_KEY = <generate-a-long-random-value>
 python -m forensics.cli serve --host 127.0.0.1 --port 8000
 # or: python -m uvicorn forensics.web:app --host 127.0.0.1 --port 8000
 ```

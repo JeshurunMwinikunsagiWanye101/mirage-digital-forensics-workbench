@@ -28,7 +28,7 @@ def settings(tmp_path: Path) -> Settings:
         vault_dir=tmp_path / "evidence_vault",
         reports_dir=tmp_path / "reports",
         samples_dir=ROOT / "samples",
-        secret_key="synthetic-test-signing-key-only",
+        secret_key="test-signing-key",
         ephemeral_secret=False,
         max_upload_bytes=4096,
         pbkdf2_iterations=100_000,
