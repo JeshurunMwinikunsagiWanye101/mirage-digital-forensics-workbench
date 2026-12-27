@@ -30,14 +30,42 @@ def test_vault_path_traversal_rejected(tmp_path, relpath: str):
 
 
 def test_vault_symlink_escape_rejected(tmp_path):
+    """Reparse-point escapes must be rejected by realpath confinement.
+
+    Preferred path: a real file symlink. On Windows without Developer Mode
+    or admin rights, ``symlink_to`` raises WinError 1314 (a genuine OS
+    privilege restriction), so we fall back to a directory *junction*
+    (``mklink /J``), which needs no privilege and exercises the identical
+    defence: ``Path.resolve()`` follows reparse points and the resolved
+    target must lie inside the vault root. The SecurityError assertions are
+    unchanged; the skip now only fires if both mechanisms are unavailable.
+    """
     vault = tmp_path / "vault"
     vault.mkdir()
     outside = tmp_path / "outside.txt"
     outside.write_text("secret", encoding="utf-8")
     try:
         (vault / "link.txt").symlink_to(outside)
-    except OSError as exc:
-        pytest.skip(f"Symlink creation requires elevated privilege on this Windows host: {exc}")
+    except OSError:
+        import subprocess
+
+        outside_dir = tmp_path / "outside_dir"
+        outside_dir.mkdir()
+        (outside_dir / "secret.txt").write_text("secret", encoding="utf-8")
+        linkdir = vault / "linkdir"
+        try:
+            subprocess.run(
+                ["cmd", "/c", "mklink", "/J", str(linkdir), str(outside_dir)],
+                check=True, capture_output=True, text=True, timeout=30,
+            )
+        except (OSError, subprocess.CalledProcessError) as exc:
+            pytest.skip(f"Neither symlink nor junction creation is available on this host: {exc}")
+        assert not linkdir.resolve().is_relative_to(vault.resolve())
+        with pytest.raises(SecurityError):
+            safe_vault_path(vault, "linkdir")
+        with pytest.raises(SecurityError):
+            safe_vault_path(vault, "linkdir/secret.txt")
+        return
     with pytest.raises(SecurityError):
         safe_vault_path(vault, "link.txt")
 

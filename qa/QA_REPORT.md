@@ -60,3 +60,9 @@
 - SEC-03: fixed all 14 Ruff findings in scripts/run_demo.py (unused imports/noqa, import sort). Ruff now clean over src tests scripts.
 - Verification: pytest 44 passed, 1 skipped (unchanged legitimate Windows-symlink skip); ruff clean (src tests scripts); bandit -r src clean; demo re-run green with regenerated evidence.
 
+
+## Addendum — Zero-skip completion (2026-12-27)
+
+- Symlink-escape test no longer skips anywhere supported: real symlink first; on unprivileged Windows an NTFS junction fallback (mklink /J) exercises the identical Path.resolve() confinement assertions. Local: 45 passed, 0 skipped. Linux CI executes the real-symlink path.
+- Verification: pytest 45 passed; ruff clean; bandit src clean.
+

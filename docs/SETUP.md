@@ -81,4 +81,4 @@ To seed the demo database persistently instead of a temporary one, set `FORENSIC
 python -m pytest -q
 ```
 
-Exact recorded execution: `evidence/test-results.txt` — exit code `0`, **44 passed, 1 skipped, 0 failed**. The single skip is the Windows symlink-escape test because creating symlinks requires elevated privileges on this host; symlink escape is still checked via realpath confinement for all other traversal tests.
+Exact recorded execution: `evidence/test-results.txt` — exit code `0`, **45 passed, 0 skipped, 0 failed**. The symlink-escape test uses a real symlink where permitted and an unprivileged NTFS junction fallback on Windows (identical confinement assertions); see `docs/LIMITATIONS.md`.
