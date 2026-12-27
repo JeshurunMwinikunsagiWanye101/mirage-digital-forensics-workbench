@@ -17,26 +17,29 @@ import secrets
 import sys
 import tempfile
 from dataclasses import replace
-from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
-from forensics.auth import authenticate, create_user  # noqa: E402
-from forensics.cases import CaseError, create_case, list_cases, update_case_status  # noqa: E402
-from forensics.config import Settings  # noqa: E402
-from forensics.custody import list_custody, record_transfer  # noqa: E402
-from forensics.db import Database, utc_now  # noqa: E402
-from forensics.evidence import (  # noqa: E402
-    create_working_copy, get_evidence, import_evidence_from_sample,
-    list_access_history, list_evidence, safe_vault_path, verify_integrity,
+from forensics.auth import authenticate, create_user
+from forensics.cases import CaseError, create_case, list_cases, update_case_status
+from forensics.config import Settings
+from forensics.custody import list_custody, record_transfer
+from forensics.db import Database, utc_now
+from forensics.evidence import (
+    create_working_copy,
+    import_evidence_from_sample,
+    list_access_history,
+    list_evidence,
+    safe_vault_path,
+    verify_integrity,
 )
-from forensics.notes import add_note, list_notes  # noqa: E402
-from forensics.reports import build_report_data, generate_report  # noqa: E402
-from forensics.web import create_app  # noqa: E402
+from forensics.notes import add_note, list_notes
+from forensics.reports import build_report_data, generate_report
+from forensics.web import create_app
 
 CASE_ID = "CASE-TRAINING-001"
 EVIDENCE_DIR = ROOT / "evidence"
