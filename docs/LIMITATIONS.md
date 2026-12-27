@@ -9,7 +9,7 @@
 5. **No user self-service or password rotation UI:** accounts are created via CLI or admin API (`POST /api/users`); deactivation endpoint not yet implemented.
 6. **No digital signatures or timestamp authority:** integrity checks are SHA-256 comparisons stored in an append-only SQLite table, not RFC 3161 timestamps or cryptographic signatures; there is no external WORM storage.
 7. **No file-type magic validation:** uploads are bounded and filename-sanitised but not parsed for MIME/magic bytes; acceptable for synthetic text/CSV/log training evidence only.
-8. **Symlink escape test skipped on this Windows host:** creating symlinks requires elevated privilege (`WinError 1314`), so that single test skips; path confinement is still enforced by `Path.resolve()` and covered by traversal tests.
+8. **Symlink test platform mechanics:** creating file symlinks on Windows requires Developer Mode or admin rights (`WinError 1314` otherwise). The escape test therefore tries a real symlink first and falls back to an unprivileged NTFS directory junction (`mklink /J`), exercising the identical `Path.resolve()` confinement assertion; on Linux CI the real symlink path executes. The test skips only if both mechanisms are unavailable (45 passed, 0 skipped locally and in CI after the final-completion fix).
 9. **No container execution:** Docker daemon was not running in the build environment, so container builds/scans were not executed.
 10. **No independent QA review yet:** QA is performed by a separate agent after handoff; no QA approval is claimed here.
 

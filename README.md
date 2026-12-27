@@ -115,7 +115,7 @@ The demo writes real transcripts and generated reports under `evidence/`. CLI ut
 ## 8. Testing
 
 Exact command executed: `python -m pytest -q` (exit code `0`).
-**Actual result: 44 passed, 1 skipped, 0 failed** (the single skip is the Windows symlink-creation test requiring elevated privilege; see [docs/LIMITATIONS.md](docs/LIMITATIONS.md)). Full raw output: **[evidence/test-results.txt](evidence/test-results.txt)**.
+**Actual result: 45 passed, 0 skipped, 0 failed** (the symlink-escape test executes on every platform: real symlink where permitted, NTFS junction fallback on unprivileged Windows — see [docs/LIMITATIONS.md](docs/LIMITATIONS.md)). Full raw output: **[evidence/test-results.txt](evidence/test-results.txt)**.
 
 Coverage includes: PBKDF2 hashing & signed-session tamper/expiry, RBAC on API and UI, audit records, case state machine, ORIGINAL vs WORKING separation, intact/tampered/missing SHA-256 checks, DB-trigger immutability, append-only custody, notes, chronological timeline, report content & HTML escaping, traversal/upload/CSRF/SQL-injection security tests, and end-to-end API + UI `TestClient` integration.
 
