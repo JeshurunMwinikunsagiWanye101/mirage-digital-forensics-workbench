@@ -54,3 +54,9 @@
 ## Decision
 
 **CONDITIONAL PASS** — no CRITICAL or open HIGH findings; the only condition is the disclosed G6 delegation limitation.
+
+## Addendum — Post-audit remediation (2026-12-27)
+
+- SEC-03: fixed all 14 Ruff findings in scripts/run_demo.py (unused imports/noqa, import sort). Ruff now clean over src tests scripts.
+- Verification: pytest 44 passed, 1 skipped (unchanged legitimate Windows-symlink skip); ruff clean (src tests scripts); bandit -r src clean; demo re-run green with regenerated evidence.
+

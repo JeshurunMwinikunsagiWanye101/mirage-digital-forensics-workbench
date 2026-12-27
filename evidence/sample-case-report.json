@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T00:48:39.129296Z",
+  "generated_at": "2026-12-27T01:16:58.038057Z",
   "tool": "Mirage Digital Forensics Investigation Workbench",
   "case": {
     "id": "CASE-TRAINING-001",
@@ -7,8 +7,8 @@
     "description": "Fabricated SSH and HTTP training telemetry for chain-of-custody demonstration.",
     "status": "CLOSED",
     "lead_investigator": "Lead Investigator",
-    "created_at": "2026-12-25T00:48:38.092443Z",
-    "updated_at": "2026-12-25T00:48:39.064430Z"
+    "created_at": "2026-12-27T01:16:56.675520Z",
+    "updated_at": "2026-12-27T01:16:57.958937Z"
   },
   "summary": {
     "status": "CLOSED",
@@ -27,7 +27,7 @@
       "filename": "auth_training.log",
       "category": "log",
       "size_bytes": 877,
-      "acquisition_time": "2026-12-25T00:48:38.441356Z",
+      "acquisition_time": "2026-12-27T01:16:57.163147Z",
       "source_description": "Working copy of EV-0001",
       "sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
       "kind": "WORKING",
@@ -35,7 +35,7 @@
       "acquisition_notes": "Working copy for safe examination and tamper test",
       "vault_relpath": "working/CASE-TRAINING-001/EV-W0001_auth_training.log",
       "created_by": "demo_investigator",
-      "created_at": "2026-12-25T00:48:38.441356Z",
+      "created_at": "2026-12-27T01:16:57.163147Z",
       "last_integrity": {
         "id": 7,
         "evidence_id": "EV-W0001",
@@ -43,7 +43,7 @@
         "result": "TAMPERED",
         "expected_sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
         "observed_sha256": "86dd4eeee77d3313eab14430c7e70aa49a3e215bb628f0d25211877979b7923d",
-        "checked_at": "2026-12-25T00:48:38.998051Z",
+        "checked_at": "2026-12-27T01:16:57.875501Z",
         "actor": "demo_investigator",
         "actor_role": "investigator",
         "notes": "Unauthorised modification of working copy detected"
@@ -56,7 +56,7 @@
       "filename": "auth_training.log",
       "category": "log",
       "size_bytes": 877,
-      "acquisition_time": "2026-12-25T00:48:38.151238Z",
+      "acquisition_time": "2026-12-27T01:16:56.746379Z",
       "source_description": "Fabricated SSH auth log from lab-host-01.training.local",
       "sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
       "kind": "ORIGINAL",
@@ -64,7 +64,7 @@
       "acquisition_notes": "Synthetic training acquisition; original stored read-only",
       "vault_relpath": "originals/CASE-TRAINING-001/EV-0001_auth_training.log",
       "created_by": "demo_investigator",
-      "created_at": "2026-12-25T00:48:38.151238Z",
+      "created_at": "2026-12-27T01:16:56.746379Z",
       "last_integrity": {
         "id": 6,
         "evidence_id": "EV-0001",
@@ -72,7 +72,7 @@
         "result": "INTACT",
         "expected_sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
         "observed_sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
-        "checked_at": "2026-12-25T00:48:38.963899Z",
+        "checked_at": "2026-12-27T01:16:57.821235Z",
         "actor": "demo_investigator",
         "actor_role": "investigator",
         "notes": ""
@@ -85,7 +85,7 @@
       "filename": "endpoint_inventory.csv",
       "category": "csv",
       "size_bytes": 539,
-      "acquisition_time": "2026-12-25T00:48:38.187356Z",
+      "acquisition_time": "2026-12-27T01:16:56.797013Z",
       "source_description": "Fabricated endpoint inventory for asset correlation",
       "sha256": "2807b57327c1538b4d14fd0209244beca58c6c906eccd5adb7c15839681925fb",
       "kind": "ORIGINAL",
@@ -93,7 +93,7 @@
       "acquisition_notes": "Synthetic training acquisition; original stored read-only",
       "vault_relpath": "originals/CASE-TRAINING-001/EV-0002_endpoint_inventory.csv",
       "created_by": "demo_investigator",
-      "created_at": "2026-12-25T00:48:38.187356Z",
+      "created_at": "2026-12-27T01:16:56.797013Z",
       "last_integrity": {
         "id": 2,
         "evidence_id": "EV-0002",
@@ -101,7 +101,7 @@
         "result": "INTACT",
         "expected_sha256": "2807b57327c1538b4d14fd0209244beca58c6c906eccd5adb7c15839681925fb",
         "observed_sha256": "2807b57327c1538b4d14fd0209244beca58c6c906eccd5adb7c15839681925fb",
-        "checked_at": "2026-12-25T00:48:38.337037Z",
+        "checked_at": "2026-12-27T01:16:57.008865Z",
         "actor": "demo_investigator",
         "actor_role": "investigator",
         "notes": ""
@@ -114,7 +114,7 @@
       "filename": "analyst_seed_notes.txt",
       "category": "text",
       "size_bytes": 836,
-      "acquisition_time": "2026-12-25T00:48:38.231748Z",
+      "acquisition_time": "2026-12-27T01:16:56.846379Z",
       "source_description": "Fabricated intake notes for the training lab",
       "sha256": "751b7664ab9f916bc2c4863c84dd9da45444f1c3bb8e603ef9e258303d255008",
       "kind": "ORIGINAL",
@@ -122,7 +122,7 @@
       "acquisition_notes": "Synthetic training acquisition; original stored read-only",
       "vault_relpath": "originals/CASE-TRAINING-001/EV-0003_analyst_seed_notes.txt",
       "created_by": "demo_investigator",
-      "created_at": "2026-12-25T00:48:38.231748Z",
+      "created_at": "2026-12-27T01:16:56.846379Z",
       "last_integrity": {
         "id": 3,
         "evidence_id": "EV-0003",
@@ -130,7 +130,7 @@
         "result": "INTACT",
         "expected_sha256": "751b7664ab9f916bc2c4863c84dd9da45444f1c3bb8e603ef9e258303d255008",
         "observed_sha256": "751b7664ab9f916bc2c4863c84dd9da45444f1c3bb8e603ef9e258303d255008",
-        "checked_at": "2026-12-25T00:48:38.372911Z",
+        "checked_at": "2026-12-27T01:16:57.063228Z",
         "actor": "demo_investigator",
         "actor_role": "investigator",
         "notes": ""
@@ -143,7 +143,7 @@
       "filename": "web_access_training.log",
       "category": "log",
       "size_bytes": 718,
-      "acquisition_time": "2026-12-25T00:48:38.266809Z",
+      "acquisition_time": "2026-12-27T01:16:56.896435Z",
       "source_description": "Fabricated HTTP access log from lab-web-02.training.local",
       "sha256": "a9ec132d132646566f84f5025afab20abb08ae2fec69582fced73807baefc35e",
       "kind": "ORIGINAL",
@@ -151,7 +151,7 @@
       "acquisition_notes": "Synthetic training acquisition; original stored read-only",
       "vault_relpath": "originals/CASE-TRAINING-001/EV-0004_web_access_training.log",
       "created_by": "demo_investigator",
-      "created_at": "2026-12-25T00:48:38.266809Z",
+      "created_at": "2026-12-27T01:16:56.896435Z",
       "last_integrity": {
         "id": 4,
         "evidence_id": "EV-0004",
@@ -159,7 +159,7 @@
         "result": "INTACT",
         "expected_sha256": "a9ec132d132646566f84f5025afab20abb08ae2fec69582fced73807baefc35e",
         "observed_sha256": "a9ec132d132646566f84f5025afab20abb08ae2fec69582fced73807baefc35e",
-        "checked_at": "2026-12-25T00:48:38.404261Z",
+        "checked_at": "2026-12-27T01:16:57.113034Z",
         "actor": "demo_investigator",
         "actor_role": "investigator",
         "notes": ""
@@ -175,7 +175,7 @@
       "result": "INTACT",
       "expected_sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
       "observed_sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
-      "checked_at": "2026-12-25T00:48:38.303816Z",
+      "checked_at": "2026-12-27T01:16:56.958855Z",
       "actor": "demo_investigator",
       "actor_role": "investigator",
       "notes": ""
@@ -187,7 +187,7 @@
       "result": "INTACT",
       "expected_sha256": "2807b57327c1538b4d14fd0209244beca58c6c906eccd5adb7c15839681925fb",
       "observed_sha256": "2807b57327c1538b4d14fd0209244beca58c6c906eccd5adb7c15839681925fb",
-      "checked_at": "2026-12-25T00:48:38.337037Z",
+      "checked_at": "2026-12-27T01:16:57.008865Z",
       "actor": "demo_investigator",
       "actor_role": "investigator",
       "notes": ""
@@ -199,7 +199,7 @@
       "result": "INTACT",
       "expected_sha256": "751b7664ab9f916bc2c4863c84dd9da45444f1c3bb8e603ef9e258303d255008",
       "observed_sha256": "751b7664ab9f916bc2c4863c84dd9da45444f1c3bb8e603ef9e258303d255008",
-      "checked_at": "2026-12-25T00:48:38.372911Z",
+      "checked_at": "2026-12-27T01:16:57.063228Z",
       "actor": "demo_investigator",
       "actor_role": "investigator",
       "notes": ""
@@ -211,7 +211,7 @@
       "result": "INTACT",
       "expected_sha256": "a9ec132d132646566f84f5025afab20abb08ae2fec69582fced73807baefc35e",
       "observed_sha256": "a9ec132d132646566f84f5025afab20abb08ae2fec69582fced73807baefc35e",
-      "checked_at": "2026-12-25T00:48:38.404261Z",
+      "checked_at": "2026-12-27T01:16:57.113034Z",
       "actor": "demo_investigator",
       "actor_role": "investigator",
       "notes": ""
@@ -223,7 +223,7 @@
       "result": "INTACT",
       "expected_sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
       "observed_sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
-      "checked_at": "2026-12-25T00:48:38.472595Z",
+      "checked_at": "2026-12-27T01:16:57.213008Z",
       "actor": "demo_investigator",
       "actor_role": "investigator",
       "notes": ""
@@ -235,7 +235,7 @@
       "result": "INTACT",
       "expected_sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
       "observed_sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
-      "checked_at": "2026-12-25T00:48:38.963899Z",
+      "checked_at": "2026-12-27T01:16:57.821235Z",
       "actor": "demo_investigator",
       "actor_role": "investigator",
       "notes": ""
@@ -247,7 +247,7 @@
       "result": "TAMPERED",
       "expected_sha256": "4d8458a3015271ab2f281f0d6b3f4387db9921ce4aefbe3fd894f59ae9a729ff",
       "observed_sha256": "86dd4eeee77d3313eab14430c7e70aa49a3e215bb628f0d25211877979b7923d",
-      "checked_at": "2026-12-25T00:48:38.998051Z",
+      "checked_at": "2026-12-27T01:16:57.875501Z",
       "actor": "demo_investigator",
       "actor_role": "investigator",
       "notes": "Unauthorised modification of working copy detected"
@@ -261,10 +261,10 @@
       "from_custodian": "lab-operator",
       "to_custodian": "evidence-custodian",
       "reason": "Sealed original transferred to simulated vault custodian",
-      "event_time": "2026-12-25T00:48:38.503779Z",
+      "event_time": "2026-12-27T01:16:57.259428Z",
       "actor": "demo_investigator",
       "actor_role": "investigator",
-      "created_at": "2026-12-25T00:48:38.503779Z"
+      "created_at": "2026-12-27T01:16:57.259428Z"
     },
     {
       "id": 2,
@@ -273,10 +273,10 @@
       "from_custodian": "evidence-custodian",
       "to_custodian": "lead-investigator",
       "reason": "Working copy issued for examination",
-      "event_time": "2026-12-25T00:48:38.519510Z",
+      "event_time": "2026-12-27T01:16:57.283905Z",
       "actor": "demo_investigator",
       "actor_role": "investigator",
-      "created_at": "2026-12-25T00:48:38.519510Z"
+      "created_at": "2026-12-27T01:16:57.283905Z"
     },
     {
       "id": 3,
@@ -285,10 +285,10 @@
       "from_custodian": "lead-investigator",
       "to_custodian": "review-board",
       "reason": "Case-level finding summary handed to training review board",
-      "event_time": "2026-12-25T00:48:38.535194Z",
+      "event_time": "2026-12-27T01:16:57.312521Z",
       "actor": "demo_investigator",
       "actor_role": "investigator",
-      "created_at": "2026-12-25T00:48:38.535194Z"
+      "created_at": "2026-12-27T01:16:57.312521Z"
     }
   ],
   "notes": [
@@ -298,7 +298,7 @@
       "author": "demo_investigator",
       "author_role": "investigator",
       "body": "Synthetic failed SSH attempts originate from RFC 5737 documentation range 198.51.100.77; no real host involved.",
-      "created_at": "2026-12-25T00:48:38.551234Z"
+      "created_at": "2026-12-27T01:16:57.333973Z"
     },
     {
       "id": 2,
@@ -306,7 +306,7 @@
       "author": "demo_admin",
       "author_role": "admin",
       "body": "Review confirms originals acquired read-only; working copy created before examination.",
-      "created_at": "2026-12-25T00:48:38.566591Z"
+      "created_at": "2026-12-27T01:16:57.355722Z"
     }
   ],
   "access_history": [
@@ -318,7 +318,7 @@
       "actor_role": "investigator",
       "access_type": "METADATA",
       "detail": "original acquired",
-      "accessed_at": "2026-12-25T00:48:38.171299Z"
+      "accessed_at": "2026-12-27T01:16:56.766669Z"
     },
     {
       "id": 2,
@@ -328,7 +328,7 @@
       "actor_role": "investigator",
       "access_type": "METADATA",
       "detail": "original acquired",
-      "accessed_at": "2026-12-25T00:48:38.209823Z"
+      "accessed_at": "2026-12-27T01:16:56.818270Z"
     },
     {
       "id": 3,
@@ -338,7 +338,7 @@
       "actor_role": "investigator",
       "access_type": "METADATA",
       "detail": "original acquired",
-      "accessed_at": "2026-12-25T00:48:38.247029Z"
+      "accessed_at": "2026-12-27T01:16:56.867277Z"
     },
     {
       "id": 4,
@@ -348,7 +348,7 @@
       "actor_role": "investigator",
       "access_type": "METADATA",
       "detail": "original acquired",
-      "accessed_at": "2026-12-25T00:48:38.284487Z"
+      "accessed_at": "2026-12-27T01:16:56.917209Z"
     },
     {
       "id": 5,
@@ -358,7 +358,7 @@
       "actor_role": "investigator",
       "access_type": "HASH_CHECK",
       "detail": "result=INTACT",
-      "accessed_at": "2026-12-25T00:48:38.313937Z"
+      "accessed_at": "2026-12-27T01:16:56.979695Z"
     },
     {
       "id": 6,
@@ -368,7 +368,7 @@
       "actor_role": "investigator",
       "access_type": "HASH_CHECK",
       "detail": "result=INTACT",
-      "accessed_at": "2026-12-25T00:48:38.352947Z"
+      "accessed_at": "2026-12-27T01:16:57.029913Z"
     },
     {
       "id": 7,
@@ -378,7 +378,7 @@
       "actor_role": "investigator",
       "access_type": "HASH_CHECK",
       "detail": "result=INTACT",
-      "accessed_at": "2026-12-25T00:48:38.385425Z"
+      "accessed_at": "2026-12-27T01:16:57.083827Z"
     },
     {
       "id": 8,
@@ -388,7 +388,7 @@
       "actor_role": "investigator",
       "access_type": "HASH_CHECK",
       "detail": "result=INTACT",
-      "accessed_at": "2026-12-25T00:48:38.414782Z"
+      "accessed_at": "2026-12-27T01:16:57.129646Z"
     },
     {
       "id": 9,
@@ -398,7 +398,7 @@
       "actor_role": "investigator",
       "access_type": "VIEW",
       "detail": "read to create working copy",
-      "accessed_at": "2026-12-25T00:48:38.454809Z"
+      "accessed_at": "2026-12-27T01:16:57.180330Z"
     },
     {
       "id": 10,
@@ -408,7 +408,7 @@
       "actor_role": "investigator",
       "access_type": "HASH_CHECK",
       "detail": "result=INTACT",
-      "accessed_at": "2026-12-25T00:48:38.480481Z"
+      "accessed_at": "2026-12-27T01:16:57.233397Z"
     },
     {
       "id": 11,
@@ -418,7 +418,7 @@
       "actor_role": "investigator",
       "access_type": "VIEW",
       "detail": "evidence detail viewed",
-      "accessed_at": "2026-12-25T00:48:38.898882Z"
+      "accessed_at": "2026-12-27T01:16:57.733864Z"
     },
     {
       "id": 12,
@@ -428,7 +428,7 @@
       "actor_role": "investigator",
       "access_type": "DOWNLOAD",
       "detail": "downloaded 877 bytes",
-      "accessed_at": "2026-12-25T00:48:38.938292Z"
+      "accessed_at": "2026-12-27T01:16:57.772744Z"
     },
     {
       "id": 13,
@@ -438,7 +438,7 @@
       "actor_role": "investigator",
       "access_type": "HASH_CHECK",
       "detail": "result=INTACT",
-      "accessed_at": "2026-12-25T00:48:38.980658Z"
+      "accessed_at": "2026-12-27T01:16:57.839137Z"
     },
     {
       "id": 14,
@@ -448,13 +448,13 @@
       "actor_role": "investigator",
       "access_type": "HASH_CHECK",
       "detail": "result=TAMPERED",
-      "accessed_at": "2026-12-25T00:48:39.016402Z"
+      "accessed_at": "2026-12-27T01:16:57.904148Z"
     }
   ],
   "audit": [
     {
       "id": 4,
-      "timestamp": "2026-12-25T00:48:38.092443Z",
+      "timestamp": "2026-12-27T01:16:56.679739Z",
       "actor": "demo_investigator",
       "actor_role": "investigator",
       "action": "CASE_CREATED",
@@ -464,7 +464,7 @@
     },
     {
       "id": 5,
-      "timestamp": "2026-12-25T00:48:38.117350Z",
+      "timestamp": "2026-12-27T01:16:56.700562Z",
       "actor": "demo_investigator",
       "actor_role": "investigator",
       "action": "CASE_STATUS_CHANGED",
@@ -474,7 +474,7 @@
     },
     {
       "id": 6,
-      "timestamp": "2026-12-25T00:48:38.135575Z",
+      "timestamp": "2026-12-27T01:16:56.723458Z",
       "actor": "demo_investigator",
       "actor_role": "investigator",
       "action": "CASE_STATUS_TRANSITION_DENIED",
@@ -484,7 +484,7 @@
     },
     {
       "id": 28,
-      "timestamp": "2026-12-25T00:48:39.064430Z",
+      "timestamp": "2026-12-27T01:16:57.958937Z",
       "actor": "demo_admin",
       "actor_role": "admin",
       "action": "CASE_STATUS_CHANGED",
@@ -494,7 +494,7 @@
     },
     {
       "id": 29,
-      "timestamp": "2026-12-25T00:48:39.081360Z",
+      "timestamp": "2026-12-27T01:16:57.983339Z",
       "actor": "demo_admin",
       "actor_role": "admin",
       "action": "CASE_STATUS_TRANSITION_DENIED",
@@ -505,140 +505,140 @@
   ],
   "timeline": [
     {
-      "timestamp": "2026-12-25T00:48:38.092443Z",
+      "timestamp": "2026-12-27T01:16:56.675520Z",
       "category": "CASE_EVENT",
       "actor": "Lead Investigator",
       "summary": "Case CASE-TRAINING-001 opened (Training-lab suspicious login investigation)",
       "detail": "Fabricated SSH and HTTP training telemetry for chain-of-custody demonstration."
     },
     {
-      "timestamp": "2026-12-25T00:48:38.117350Z",
+      "timestamp": "2026-12-27T01:16:56.700562Z",
       "category": "CASE_STATUS_CHANGED",
       "actor": "demo_investigator",
       "summary": "Case Status Changed",
       "detail": "OPEN->ACTIVE; reason=Evidence acquisition begins"
     },
     {
-      "timestamp": "2026-12-25T00:48:38.151238Z",
+      "timestamp": "2026-12-27T01:16:56.746379Z",
       "category": "EVIDENCE_ACQUIRED",
       "actor": "demo_investigator",
       "summary": "ORIGINAL evidence EV-0001 recorded: auth_training.log",
       "detail": "category=log sha256=4d8458a3015271ab..."
     },
     {
-      "timestamp": "2026-12-25T00:48:38.187356Z",
+      "timestamp": "2026-12-27T01:16:56.797013Z",
       "category": "EVIDENCE_ACQUIRED",
       "actor": "demo_investigator",
       "summary": "ORIGINAL evidence EV-0002 recorded: endpoint_inventory.csv",
       "detail": "category=csv sha256=2807b57327c1538b..."
     },
     {
-      "timestamp": "2026-12-25T00:48:38.231748Z",
+      "timestamp": "2026-12-27T01:16:56.846379Z",
       "category": "EVIDENCE_ACQUIRED",
       "actor": "demo_investigator",
       "summary": "ORIGINAL evidence EV-0003 recorded: analyst_seed_notes.txt",
       "detail": "category=text sha256=751b7664ab9f916b..."
     },
     {
-      "timestamp": "2026-12-25T00:48:38.266809Z",
+      "timestamp": "2026-12-27T01:16:56.896435Z",
       "category": "EVIDENCE_ACQUIRED",
       "actor": "demo_investigator",
       "summary": "ORIGINAL evidence EV-0004 recorded: web_access_training.log",
       "detail": "category=log sha256=a9ec132d13264656..."
     },
     {
-      "timestamp": "2026-12-25T00:48:38.303816Z",
+      "timestamp": "2026-12-27T01:16:56.958855Z",
       "category": "INTEGRITY_CHECK",
       "actor": "demo_investigator",
       "summary": "SHA-256 check on EV-0001: INTACT",
       "detail": "expected=4d8458a3015271ab... observed=4d8458a3015271ab..."
     },
     {
-      "timestamp": "2026-12-25T00:48:38.337037Z",
+      "timestamp": "2026-12-27T01:16:57.008865Z",
       "category": "INTEGRITY_CHECK",
       "actor": "demo_investigator",
       "summary": "SHA-256 check on EV-0002: INTACT",
       "detail": "expected=2807b57327c1538b... observed=2807b57327c1538b..."
     },
     {
-      "timestamp": "2026-12-25T00:48:38.372911Z",
+      "timestamp": "2026-12-27T01:16:57.063228Z",
       "category": "INTEGRITY_CHECK",
       "actor": "demo_investigator",
       "summary": "SHA-256 check on EV-0003: INTACT",
       "detail": "expected=751b7664ab9f916b... observed=751b7664ab9f916b..."
     },
     {
-      "timestamp": "2026-12-25T00:48:38.404261Z",
+      "timestamp": "2026-12-27T01:16:57.113034Z",
       "category": "INTEGRITY_CHECK",
       "actor": "demo_investigator",
       "summary": "SHA-256 check on EV-0004: INTACT",
       "detail": "expected=a9ec132d13264656... observed=a9ec132d13264656..."
     },
     {
-      "timestamp": "2026-12-25T00:48:38.441356Z",
+      "timestamp": "2026-12-27T01:16:57.163147Z",
       "category": "EVIDENCE_ACQUIRED",
       "actor": "demo_investigator",
       "summary": "WORKING evidence EV-W0001 recorded: auth_training.log",
       "detail": "category=log sha256=4d8458a3015271ab..."
     },
     {
-      "timestamp": "2026-12-25T00:48:38.472595Z",
+      "timestamp": "2026-12-27T01:16:57.213008Z",
       "category": "INTEGRITY_CHECK",
       "actor": "demo_investigator",
       "summary": "SHA-256 check on EV-W0001: INTACT",
       "detail": "expected=4d8458a3015271ab... observed=4d8458a3015271ab..."
     },
     {
-      "timestamp": "2026-12-25T00:48:38.503779Z",
+      "timestamp": "2026-12-27T01:16:57.259428Z",
       "category": "CUSTODY_TRANSFER",
       "actor": "demo_investigator",
       "summary": "Custody EV-0001: lab-operator -> evidence-custodian",
       "detail": "Sealed original transferred to simulated vault custodian"
     },
     {
-      "timestamp": "2026-12-25T00:48:38.519510Z",
+      "timestamp": "2026-12-27T01:16:57.283905Z",
       "category": "CUSTODY_TRANSFER",
       "actor": "demo_investigator",
       "summary": "Custody EV-W0001: evidence-custodian -> lead-investigator",
       "detail": "Working copy issued for examination"
     },
     {
-      "timestamp": "2026-12-25T00:48:38.535194Z",
+      "timestamp": "2026-12-27T01:16:57.312521Z",
       "category": "CUSTODY_TRANSFER",
       "actor": "demo_investigator",
       "summary": "Custody CASE: lead-investigator -> review-board",
       "detail": "Case-level finding summary handed to training review board"
     },
     {
-      "timestamp": "2026-12-25T00:48:38.551234Z",
+      "timestamp": "2026-12-27T01:16:57.333973Z",
       "category": "NOTE",
       "actor": "demo_investigator",
       "summary": "Investigator note #1",
       "detail": "Synthetic failed SSH attempts originate from RFC 5737 documentation range 198.51.100.77; no real host involved."
     },
     {
-      "timestamp": "2026-12-25T00:48:38.566591Z",
+      "timestamp": "2026-12-27T01:16:57.355722Z",
       "category": "NOTE",
       "actor": "demo_admin",
       "summary": "Investigator note #2",
       "detail": "Review confirms originals acquired read-only; working copy created before examination."
     },
     {
-      "timestamp": "2026-12-25T00:48:38.963899Z",
+      "timestamp": "2026-12-27T01:16:57.821235Z",
       "category": "INTEGRITY_CHECK",
       "actor": "demo_investigator",
       "summary": "SHA-256 check on EV-0001: INTACT",
       "detail": "expected=4d8458a3015271ab... observed=4d8458a3015271ab..."
     },
     {
-      "timestamp": "2026-12-25T00:48:38.998051Z",
+      "timestamp": "2026-12-27T01:16:57.875501Z",
       "category": "INTEGRITY_CHECK",
       "actor": "demo_investigator",
       "summary": "SHA-256 check on EV-W0001: TAMPERED",
       "detail": "Unauthorised modification of working copy detected"
     },
     {
-      "timestamp": "2026-12-25T00:48:39.064430Z",
+      "timestamp": "2026-12-27T01:16:57.958937Z",
       "category": "CASE_STATUS_CHANGED",
       "actor": "demo_admin",
       "summary": "Case Status Changed",
