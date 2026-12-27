@@ -1,5 +1,5 @@
 Mirage Digital Forensics Workbench - UI route verification via FastAPI TestClient
-UTC: 2026-12-27T01:16:59.520864Z
+UTC: 2026-12-27T01:59:31.188810Z
 Checks: 24 | Passed: 24
 
 PASS | unauthenticated GET /cases redirects | expected=303 actual=303
