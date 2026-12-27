@@ -64,6 +64,20 @@ class Transcript:
         path.write_text("\n".join(self.lines) + "\n", encoding="utf-8")
 
 
+
+
+def _require(condition: bool, detail: object = "demo check failed") -> None:
+    """Fail the demo loudly (works under `python -O`, unlike bare assert)."""
+    if not condition:
+        raise SystemExit(f"Demo check failed: {detail}")
+
+
+_DEMO_PASSWORDS = {
+    "admin": os.environ.get("MIRAGE_DEMO_ADMIN_PASSWORD", "MirageAdmin!2026"),
+    "analyst": os.environ.get("MIRAGE_DEMO_ANALYST_PASSWORD", "MirageAnalyst!2026"),
+    "viewer": os.environ.get("MIRAGE_DEMO_VIEWER_PASSWORD", "MirageViewer!2026"),
+}
+
 def main() -> int:
     t = Transcript()
     t.log("=" * 72)
@@ -108,7 +122,7 @@ def main() -> int:
         admin = authenticate(db, "demo_admin", demo_password)
         investigator = authenticate(db, "demo_investigator", demo_password)
         viewer = authenticate(db, "demo_viewer", demo_password)
-        assert admin and investigator and viewer
+        _require(admin and investigator and viewer, "demo check failed")
         t.log("  password authentication verified for all three roles")
 
         t.step(2, "Create forensic case and enforce status transition OPEN -> ACTIVE")
@@ -191,8 +205,8 @@ def main() -> int:
         t.log(f"  WORKING  EV-W0001 -> {working_res['last_check']['result']} "
               f"(expected {working_res['last_check']['expected_sha256'][:16]}... "
               f"observed {working_res['last_check']['observed_sha256'][:16]}...)")
-        assert original_res["last_check"]["result"] == "INTACT"
-        assert working_res["last_check"]["result"] == "TAMPERED"
+        _require(original_res["last_check"]["result"] == "INTACT", "demo check failed")
+        _require(working_res["last_check"]["result"] == "TAMPERED", "demo check failed")
 
         t.step(10, "Attempt to mutate evidence record via API: denied and audited")
         r = client.patch("/api/evidence/EV-0001", headers=headers, json={"sha256": "0" * 64})
@@ -244,7 +258,7 @@ def main() -> int:
         r = web.post("/login", data={"username": "demo_admin", "password": demo_password}, follow_redirects=False)
         ui_check("POST /login (web session)", r, 303)
         csrf = web.cookies.get("mirage_csrf")
-        assert csrf
+        _require(csrf, "demo check failed")
         for label, path in (
             ("GET /cases", "/cases"),
             ("GET /cases/new", "/cases/new"),
